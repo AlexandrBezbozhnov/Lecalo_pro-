@@ -150,7 +150,9 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 .set .fx{display:flex;gap:4px}.set select.in{padding-right:24px;background-position:right 8px center;flex:1}
 .set .sh{font-size:12px;color:var(--mute);text-align:right}
 .ic{width:36px;height:36px;border-radius:50%;border:0;background:var(--glass2);cursor:pointer;color:var(--err);font-size:18px}
-@media(max-width:700px){.set.it{grid-template-columns:1fr 1fr 36px;grid-template-areas:"n n x" "s d d" "h h h"}.set.it>.n{grid-area:n}.set.it>.fx{grid-area:s}.set.it>.dv{grid-area:d}.set.it>.ic{grid-area:x}.set.it>.sh{grid-area:h;text-align:left}}
+@media(max-width:700px){.set.it{grid-template-columns:1fr 84px 36px;grid-template-areas:"n n x" "s d d" "h h h"}.set.it>.n{grid-area:n}.set.it>.fx{grid-area:s}.set.it>.dv{grid-area:d}.set.it>.ic{grid-area:x}.set.it>.sh{grid-area:h;text-align:left}}
+.sbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:18;border-radius:22px;padding:10px 10px 10px 18px;width:min(560px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sbar .b{padding:10px 16px}.sbar .btns{flex-wrap:nowrap}.sbar .dirty{white-space:nowrap}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
 .chk input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;accent-color:var(--acc)}
 #print{display:none}
@@ -232,23 +234,35 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 </section>
 
 <section id="v-settings" hidden>
- <div class="card glass" style="margin-bottom:16px">
-  <h2>Изделия и формулы</h2>
-  <p class="note" style="margin-bottom:10px">Лекало = (замер − вычет) ÷ делитель. Вычетом может быть число, припуск по возрасту или поправка на длинный рукав. Старые замеры не пересчитываются, пока их не откроете и не сохраните.</p>
-  <div class="seg" id="pSel"></div>
-  <div class="two" style="align-items:end;margin-bottom:10px">
-   <div><label class="lbl" for="pName">Название изделия</label><input class="in" id="pName" style="margin-top:6px"></div>
-   <label class="chk"><input type="checkbox" id="pSleeve"> Есть рукав</label>
-  </div>
-  <div class="grp" id="pItems"></div>
-  <div class="btns" style="margin-top:12px">
-   <button class="b" id="pAddItem">+ Мерка</button>
-   <button class="b" id="pAdd">+ Новое изделие</button>
-   <button class="b d" id="pDel">Удалить изделие</button>
+ <div id="st-home">
+  <h2 style="margin:0 4px 12px;font-size:26px">Настройки</h2>
+  <div class="rows glass">
+   <a class="row" href="#settings/products"><span class="av org" style="background:linear-gradient(135deg,#6d4cf5,#e0458f)">✂</span><span class="tx"><b>Изделия и формулы</b><small id="stProdSum"></small></span><span class="chev">›</span></a>
+   <a class="row" href="#settings/ages"><span class="av org" style="background:linear-gradient(135deg,#0a6fd6,#34c759)">±</span><span class="tx"><b>Припуски</b><small id="stAgeSum"></small></span><span class="chev">›</span></a>
+   <a class="row" href="#settings/account"><span class="av org" style="background:linear-gradient(135deg,#8e8e93,#5856d6)">@</span><span class="tx"><b>Аккаунт</b><small id="acc"></small></span><span class="chev">›</span></a>
   </div>
  </div>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+ <div id="st-products" hidden>
+  <div class="crumbs" id="stB1"></div>
+  <div class="head"><div><h2>Изделия и формулы</h2><p class="note">Нажмите на изделие, чтобы изменить его мерки и формулы.</p></div>
+   <div class="btns"><button class="b p" id="pAdd">+ Изделие</button><button class="b" id="sReset">Вернуть стандартные</button></div></div>
+  <div class="rows glass" id="pList"></div>
+ </div>
+ <div id="st-product" hidden>
+  <div class="crumbs" id="stB2"></div>
   <div class="card glass">
+   <div class="two" style="align-items:end;margin-bottom:10px">
+    <div><label class="lbl" for="pName">Название изделия</label><input class="in" id="pName" style="margin-top:6px"></div>
+    <label class="chk"><input type="checkbox" id="pSleeve"> Есть рукав</label>
+   </div>
+   <p class="note" style="margin-bottom:10px">Лекало = (замер − вычет) ÷ делитель. Вычет: число, припуск по возрасту или поправка на длинный рукав. Старые замеры не пересчитываются, пока их не откроете и не сохраните.</p>
+   <div class="grp" id="pItems"></div>
+   <div class="btns" style="margin-top:12px"><button class="b" id="pAddItem">+ Мерка</button><button class="b d" id="pDel">Удалить изделие</button></div>
+  </div>
+ </div>
+ <div id="st-ages" hidden>
+  <div class="crumbs" id="stB3"></div>
+  <div class="card glass" style="max-width:560px">
    <h2>Припуски</h2>
    <span class="lbl">Возрастные группы и припуск, см</span>
    <div class="grp" id="aItems" style="margin-top:6px"></div>
@@ -256,15 +270,17 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
    <label class="lbl" for="sleeveA" style="display:block;margin-top:14px">Поправка на длинный рукав, см</label>
    <input class="in" id="sleeveA" inputmode="decimal" style="margin-top:6px;max-width:140px">
   </div>
-  <div class="card glass" style="display:grid;gap:12px;align-content:start">
-   <h2 style="margin:0">Сохранение</h2>
-   <span class="dirty" id="sDirty" hidden>Настройки не сохранены</span>
-   <div class="btns"><button class="b p" id="sSave">Сохранить настройки</button><button class="b" id="sReset">Вернуть стандартные</button></div>
-   <h2 style="margin:8px 0 0">Аккаунт</h2>
-   <p class="note" id="acc"></p>
+ </div>
+ <div id="st-account" hidden>
+  <div class="crumbs" id="stB4"></div>
+  <div class="card glass" style="max-width:560px;display:grid;gap:12px">
+   <h2 style="margin:0">Аккаунт</h2>
+   <p class="note" id="acc2"></p>
+   <p class="note">Доступ к сайту выдаётся в консоли Firebase: Authentication → Users.</p>
    <div class="btns"><button class="b" id="out">Выйти</button></div>
   </div>
  </div>
+ <div class="sbar glass" id="sBar" hidden><span class="dirty">Не сохранено</span><div class="btns"><button class="b" id="sUndo">Отменить</button><button class="b p" id="sSave">Сохранить</button></div></div>
 </section>
 </main>
 
@@ -381,7 +397,7 @@ function route(){
  for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.dataset.v===tab);
  $('main').classList.toggle('cr',tab==='create');
  if(tab==='create'){show('create');drawForm()}
- else if(tab==='settings'){show('settings');drawSettings()}
+ else if(tab==='settings'){show('settings');drawSettings(arg)}
  else{show('list');drawList()}
  if(route.last!==location.hash){scrollTo(0,0);route.last=location.hash}}
 addEventListener('hashchange',()=>{stopVoice();route()});
@@ -667,44 +683,53 @@ async function showShare(sid){shareMode=true;route();const el=$('v-share');setSt
  $('shPrint').onclick=()=>printRec(r)}
 
 /* ---------- Настройки изделий и формул ---------- */
-let E=null,eSel=0;
-const sDirty=()=>{$('sDirty').hidden=false};
-function drawSettings(){if(!E){E=clone(S);eSel=Math.max(0,E.products.findIndex(p=>p.n===st.type));$('sDirty').hidden=true}
- if(eSel>=E.products.length)eSel=0;const p=E.products[eSel];
- seg($('pSel'),E.products.map(x=>x.n),p?.n,o=>{eSel=E.products.findIndex(x=>x.n===o);drawSettings()});
- $('pName').value=p?.n||'';$('pSleeve').checked=!!p?.sleeve;
- $('pItems').innerHTML=(p?.items||[]).map((it,i)=>{const kind=it.s==='k'||it.s==='a'?it.s:'n';
+let E=null,eSel=0,stSub='';
+const sDirty=()=>{E.__d=1;$('sBar').hidden=false;$('main').classList.add('cr')};
+function drawSettings(arg){if(!E){E=clone(S);$('sBar').hidden=true}
+ const parts=location.hash.slice(1).split('/');const sub=parts[1]||'',pi=+parts[2];
+ const P={'':'st-home',products:'st-products',product:'st-product',ages:'st-ages',account:'st-account'};
+ const cur=P[sub]&&!(sub==='product'&&!E.products[pi])?sub:'';
+ for(const k in P)$(P[k]).hidden=k!==cur;
+ $('main').classList.toggle('cr',!$('sBar').hidden);
+ const bk=backBtn('#settings','Настройки');$('stB1').innerHTML=bk;$('stB3').innerHTML=bk;$('stB4').innerHTML=bk;$('stB2').innerHTML=backBtn('#settings/products','Изделия');
+ $('stProdSum').textContent=E.products.map(p=>p.n).join(', ');
+ $('stAgeSum').textContent=E.ages.map(a=>`${a.n} ${String(a.k).replace('.',',')}`).join(' · ')+` · рукав ${String(E.sleeveA).replace('.',',')}`;
+ $('acc').textContent=email||'';$('acc2').textContent=email?'Вы вошли как '+email:'';
+ if(cur==='products')$('pList').innerHTML=E.products.map((p,i)=>`<a class="row" href="#settings/product/${i}"><span class="av" style="width:36px;height:36px">${esc(ini(p.n)[0]||'?')}</span><span class="tx"><b>${esc(p.n)}</b><small>${p.items.length} ${ruN(p.items.length,'мерка','мерки','мерок')}${p.sleeve?' · есть рукав':''}</small></span><span class="chev">›</span></a>`).join('');
+ if(cur==='product'){eSel=pi;drawProduct()}
+ if(cur==='ages'){$('aItems').innerHTML=E.ages.map((a,i)=>`<div class="set" style="grid-template-columns:1fr 80px 36px" data-a="${i}"><input class="in" data-f="n" value="${esc(a.n)}" aria-label="Группа"><input class="in" data-f="k" inputmode="decimal" value="${esc(a.k)}" aria-label="Припуск"><button class="ic" data-f="del" aria-label="Удалить группу">×</button></div>`).join('');
+  $('sleeveA').value=E.sleeveA}}
+function drawProduct(){const p=E.products[eSel];if(!p)return;
+ $('pName').value=p.n;$('pSleeve').checked=!!p.sleeve;
+ $('pItems').innerHTML=p.items.map((it,i)=>{const kind=it.s==='k'||it.s==='a'?it.s:'n';
   return `<div class="set it" data-i="${i}"><input class="in n" data-f="n" value="${esc(it.n)}" aria-label="Название мерки">
-  <div class="fx"><span class="lbl" style="align-self:center">−</span><select class="in" data-f="kind" aria-label="Что вычитать"><option value="n"${kind==='n'?' selected':''}>число</option><option value="k"${kind==='k'?' selected':''}>возраст</option><option value="a"${kind==='a'?' selected':''}>рукав</option></select>${kind==='n'?`<input class="in" style="width:58px;flex:none" data-f="s" inputmode="decimal" value="${esc(it.s)}" aria-label="Вычет">`:''}</div>
+  <div class="fx"><span class="lbl" style="align-self:center">−</span><select class="in" data-f="kind" aria-label="Что вычитать"><option value="n"${kind==='n'?' selected':''}>число</option><option value="k"${kind==='k'?' selected':''}>возраст</option><option value="a"${kind==='a'?' selected':''}>рукав</option></select>${kind==='n'?`<input class="in" style="width:52px;flex:none" data-f="s" inputmode="decimal" value="${esc(it.s)}" aria-label="Вычет">`:''}</div>
   <div class="dv" style="display:flex;align-items:center;gap:4px"><span class="lbl">÷</span><input class="in" data-f="d" inputmode="decimal" value="${esc(it.d)}" aria-label="Делитель"></div>
-  <span class="sh">${esc(fx(it))}</span><button class="ic" data-f="del" aria-label="Удалить мерку">×</button></div>`}).join('')||'<p class="note" style="padding:12px">Нет мерок</p>';
- $('aItems').innerHTML=E.ages.map((a,i)=>`<div class="set" style="grid-template-columns:1fr 80px 36px" data-a="${i}"><input class="in" data-f="n" value="${esc(a.n)}" aria-label="Группа"><input class="in" data-f="k" inputmode="decimal" value="${esc(a.k)}" aria-label="Припуск"><button class="ic" data-f="del" aria-label="Удалить группу">×</button></div>`).join('');
- $('sleeveA').value=E.sleeveA;
- $('acc').textContent=email?'Вы вошли как '+email:'';}
+  <span class="sh">${esc(fx(it))}</span><button class="ic" data-f="del" aria-label="Удалить мерку">×</button></div>`}).join('')||'<p class="note" style="padding:12px">Нет мерок</p>'}
 const fx=it=>{const s=it.s==='k'?'припуск':it.s==='a'?'рукав':String(it.s);return (s==='0'?'замер':`(замер − ${s})`)+(+it.d===1?'':` ÷ ${it.d}`)};
 $('pItems').addEventListener('input',e=>{const row=e.target.closest('[data-i]');if(!row)return;const it=E.products[eSel].items[+row.dataset.i],f=e.target.dataset.f;
  if(f==='n')it.n=e.target.value;if(f==='s')it.s=num(e.target.value)??0;if(f==='d')it.d=num(e.target.value)||1;
  if(f!=='kind')row.querySelector('.sh').textContent=fx(it);sDirty()});
 $('pItems').addEventListener('change',e=>{if(e.target.dataset.f!=='kind')return;const it=E.products[eSel].items[+e.target.closest('[data-i]').dataset.i];
- it.s=e.target.value==='n'?0:e.target.value;sDirty();drawSettings()});
-$('pItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;E.products[eSel].items.splice(+e.target.closest('[data-i]').dataset.i,1);sDirty();drawSettings()});
+ it.s=e.target.value==='n'?0:e.target.value;sDirty();drawProduct()});
+$('pItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;E.products[eSel].items.splice(+e.target.closest('[data-i]').dataset.i,1);sDirty();drawProduct()});
 $('pName').oninput=e=>{E.products[eSel].n=e.target.value;sDirty()};
-$('pName').onchange=()=>drawSettings();
 $('pSleeve').onchange=e=>{E.products[eSel].sleeve=e.target.checked;sDirty()};
-$('pAddItem').onclick=()=>{E.products[eSel].items.push(I('Новая мерка',0,1));sDirty();drawSettings();const ins=$('pItems').querySelectorAll('input[data-f=n]');const l=ins[ins.length-1];l.focus();l.select()};
-$('pAdd').onclick=()=>{let n='Новое изделие',k=2;while(E.products.some(p=>p.n===n))n='Новое изделие '+k++;E.products.push({n,sleeve:false,items:[I('Обхват талии','k',4)]});eSel=E.products.length-1;sDirty();drawSettings();$('pName').focus();$('pName').select()};
-$('pDel').onclick=e=>{if(E.products.length<2){toast('Должно остаться хотя бы одно изделие','e');return}if(!armed('pDel',e.target,'','Точно удалить?'))return;E.products.splice(eSel,1);eSel=0;sDirty();drawSettings()};
+$('pAddItem').onclick=()=>{E.products[eSel].items.push(I('Новая мерка',0,1));sDirty();drawProduct();const ins=$('pItems').querySelectorAll('input[data-f=n]');const l=ins[ins.length-1];l.focus();l.select()};
+$('pAdd').onclick=()=>{let n='Новое изделие',k=2;while(E.products.some(p=>p.n===n))n='Новое изделие '+k++;E.products.push({n,sleeve:false,items:[I('Обхват талии','k',4)]});sDirty();location.hash='settings/product/'+(E.products.length-1);setTimeout(()=>{$('pName').focus();$('pName').select()},50)};
+$('pDel').onclick=e=>{if(E.products.length<2){toast('Должно остаться хотя бы одно изделие','e');return}if(!armed('pDel',e.target,'','Точно удалить?'))return;E.products.splice(eSel,1);eSel=0;sDirty();location.hash='settings/products'};
 $('aItems').addEventListener('input',e=>{const row=e.target.closest('[data-a]');if(!row)return;const a=E.ages[+row.dataset.a];
  if(e.target.dataset.f==='n')a.n=e.target.value;if(e.target.dataset.f==='k')a.k=num(e.target.value)??0;sDirty()});
 $('aItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;if(E.ages.length<2){toast('Нужна хотя бы одна группа','e');return}E.ages.splice(+e.target.closest('[data-a]').dataset.a,1);sDirty();drawSettings()});
 $('aAdd').onclick=()=>{E.ages.push({n:'Новая группа',k:0});sDirty();drawSettings()};
 $('sleeveA').oninput=e=>{E.sleeveA=num(e.target.value)??0;sDirty()};
-$('sReset').onclick=e=>{if(!armed('sReset',e.target,'','Точно вернуть?'))return;E=clone(DEF);sDirty();drawSettings();toast('Стандартные значения подставлены. Нажмите «Сохранить настройки»')};
+$('sReset').onclick=e=>{if(!armed('sReset',e.target,'','Точно вернуть?'))return;E=clone(DEF);sDirty();drawSettings();toast('Стандартные значения подставлены. Нажмите «Сохранить»')};
+$('sUndo').onclick=()=>{E=null;$('sBar').hidden=true;$('main').classList.remove('cr');if(/^#settings\/product\//.test(location.hash)&&!S.products[eSel])location.hash='settings/products';else drawSettings()};
 $('sSave').onclick=async()=>{
  const names=E.products.map(p=>p.n.trim());if(names.some(n=>!n)||new Set(names).size!==names.length){toast('У изделий должны быть разные непустые названия','e');return}
  for(const p of E.products){p.n=p.n.trim();p.items=p.items.filter(it=>it.n.trim());p.items.forEach(it=>{it.n=it.n.trim();if(!(+it.d))it.d=1})}
  E.ages=E.ages.filter(a=>a.n.trim()).map(a=>({n:a.n.trim(),k:+a.k||0}));
- try{await fb.doc(U+'/settings/main').set(clone(E));$('sDirty').hidden=true;toast('Настройки сохранены')}catch(err){console.error(err);toast(permErr(err)?'База не разрешила: обновите правила Firestore':'Не удалось сохранить','e')}};
+ const out=clone(E);delete out.__d;try{await fb.doc(U+'/settings/main').set(out);delete E.__d;$('sBar').hidden=true;$('main').classList.remove('cr');toast('Настройки сохранены')}catch(err){console.error(err);toast(permErr(err)?'База не разрешила: обновите правила Firestore':'Не удалось сохранить','e')}};
 $('out').onclick=()=>fb.signOut();
 
 /* ---------- База и вход ---------- */
@@ -741,7 +766,7 @@ const redraw=()=>{if(!$('v-list').hidden)drawList();if(!$('v-create').hidden&&!$
   unsubs.push(fb.watch(U+'/orgs',l=>{orgs=l.map(o=>({...o,name:o.name||'Без названия'}));done();redraw()},fail));
   unsubs.push(fb.watch(U+'/people',l=>{people=l.map(p=>({...p,name:p.name||'Без имени'}));done();redraw()},fail));
   unsubs.push(fb.watch(U+'/records',l=>{recs=l.map(norm);done();redraw()},fail));
-  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...d};else S=clone(DEF);if($('v-settings').hidden)E=null;redraw()},()=>{}))});
+  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...d};else S=clone(DEF);if(!E||!E.__d){E=null;if(!$('v-settings').hidden)drawSettings()}redraw()},()=>{}))});
 })();
 route();
 }
