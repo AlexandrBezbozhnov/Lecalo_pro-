@@ -176,14 +176,14 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 <section id="v-login" hidden>
  <form class="card glass" id="lf" style="max-width:420px;margin:24px auto 0;display:grid;gap:10px" novalidate>
   <h2 id="lTitle" style="margin:0">Вход</h2>
-  <p class="note">Войдите, чтобы видеть и сохранять свои лекала.</p>
+  <p class="note">Вход только для приглашённых. Чтобы получить доступ, попросите владельца добавить вашу почту.</p>
   <label class="lbl" for="em">Почта</label>
   <input class="in" id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
   <label class="lbl" for="pw">Пароль</label>
   <input class="in" id="pw" type="password" autocomplete="current-password" minlength="6" required>
   <button class="b p" id="lGo" type="submit" style="margin-top:6px">Войти</button>
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">
-   <button class="sortb" type="button" id="lMode">Создать аккаунт</button>
+   <span></span>
    <button class="sortb" type="button" id="lReset">Забыли пароль?</button>
   </div>
  </form>
@@ -705,10 +705,10 @@ $('out').onclick=()=>fb.signOut();
 
 /* ---------- База и вход ---------- */
 const setSt=(t,c)=>{$('stTxt').textContent=t;$('dot').className='dot '+(c||'')};
-const authErr=e=>{const c=String(e?.code||'');return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Неверная почта или пароль':
+const authErr=e=>{const c=String(e?.code||'');return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Неверная почта или пароль, или у этой почты нет доступа':
  /email-already-in-use/.test(c)?'Такая почта уже зарегистрирована, войдите':/weak-password/.test(c)?'Пароль слишком короткий, нужно от 6 символов':
  /invalid-email/.test(c)?'Почта написана с ошибкой':/too-many-requests/.test(c)?'Слишком много попыток, подождите немного':
- /operation-not-allowed/.test(c)?'Вход по почте выключен в настройках Firebase':/network/.test(c)?'Нет сети':'Не получилось: '+(e?.message||c)};
+ /operation-not-allowed|admin-restricted/.test(c)?'Регистрация закрыта: доступ выдаёт владелец':/network/.test(c)?'Нет сети':'Не получилось: '+(e?.message||c)};
 // старые записи из прошлых экспериментов могут быть в другом виде
 function norm(d){const r={...d};r.name=r.name??r.title??'';
  if(!Array.isArray(r.names)){const skip=new Set(['id','name','title','type','age','sleeve','createdAt','updatedAt','author','editor','orgId','personId','org','shareId']);
@@ -716,8 +716,6 @@ function norm(d){const r={...d};r.name=r.name??r.title??'';
  const t=x=>x&&typeof x.toMillis==='function'?x.toMillis():typeof x==='number'?x:typeof x==='string'?Date.parse(x)||0:0;
  r.createdAt=t(d.createdAt);r.updatedAt=t(d.updatedAt);r.type=r.type||'Запись';return r}
 let signUp=false,unsubs=[];
-$('lMode').onclick=()=>{signUp=!signUp;$('lTitle').textContent=signUp?'Новый аккаунт':'Вход';$('lGo').textContent=signUp?'Создать аккаунт':'Войти';
- $('lMode').textContent=signUp?'У меня уже есть аккаунт':'Создать аккаунт';$('pw').autocomplete=signUp?'new-password':'current-password'};
 const redraw=()=>{if(!$('v-list').hidden)drawList();if(!$('v-create').hidden&&!$('v-create').contains(document.activeElement))drawForm();if(openId&&!recs.find(x=>x.id===openId))closeDlg()};
 (()=>{
  const cfg=window.FIREBASE_CONFIG;
