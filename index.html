@@ -156,6 +156,10 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 @media(max-width:700px){.set.it{grid-template-columns:1fr 84px 36px;grid-template-areas:"n n x" "s d d" "h h h"}.set.it>.n{grid-area:n}.set.it>.fx{grid-area:s}.set.it>.dv{grid-area:d}.set.it>.ic{grid-area:x}.set.it>.sh{grid-area:h;text-align:left}}
 .sbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:18;border-radius:22px;padding:10px 10px 10px 18px;width:min(560px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sbar .b{padding:10px 16px}.sbar .btns{flex-wrap:nowrap}.sbar .dirty{white-space:nowrap}
+.cfb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.b.p.red{background:linear-gradient(135deg,#ff3b30,#e0458f);box-shadow:0 6px 18px -4px rgba(255,59,48,.5)}
+#cf .card{animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}
+@media(max-width:700px){#cf{align-items:center;padding:20px}#cf .card{border-radius:26px}}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
 .chk input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;accent-color:var(--acc)}
 #print{display:none}
@@ -325,6 +329,13 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
  </form>
 </div>
 
+<div class="dlg" id="cf" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfX" style="z-index:45">
+ <div class="card glass" style="max-width:400px;text-align:center;display:grid;gap:8px;padding:22px">
+  <h2 id="cfT" style="margin:0;font-size:20px"></h2>
+  <p class="note" id="cfX" style="font-size:15px"></p>
+  <div class="cfb"><button class="b" id="cfNo">Отмена</button><button class="b p" id="cfOk"></button></div>
+ </div>
+</div>
 <div class="vbar glass" id="vbar" hidden aria-live="polite"><b id="vHead">Слушаю…</b><span id="vTxt"></span><small id="vRes"></small></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"><span id="tTxt"></span><button id="tBtn" hidden></button></div>
 <div id="print"></div>
@@ -379,6 +390,11 @@ try{const d=JSON.parse(localStorage.getItem('lecalo-draft2')||'null');if(d)st=Ob
 const saveDraft=()=>{try{localStorage.setItem('lecalo-draft2',JSON.stringify(st))}catch(e){}};
 let openId=null,tT,arm={};
 const armed=(key,el,label,warn)=>{if(arm[key])return true;arm[key]=1;const old=el.textContent;el.textContent=warn||'Точно?';setTimeout(()=>{arm[key]=0;el.textContent=old},3500);return false};
+function ask(title,text,ok,danger){return new Promise(res=>{const d=$('cf');$('cfT').textContent=title;$('cfX').textContent=text||'';$('cfX').hidden=!text;
+ const b=$('cfOk');b.textContent=ok||'Да';b.classList.toggle('red',danger!==false);d.hidden=false;setTimeout(()=>$('cfNo').focus(),30);
+ const done=v=>{d.hidden=true;$('cfNo').onclick=b.onclick=d.onclick=null;removeEventListener('keydown',kd,true);res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.stopPropagation();done(false)}};addEventListener('keydown',kd,true);
+ $('cfNo').onclick=()=>done(false);b.onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)}})}
 const orgById=id=>orgs.find(o=>o.id===id),perById=id=>people.find(p=>p.id===id);
 const recsOf=pid=>recs.filter(r=>r.personId===pid).sort((a,b)=>ts(b)-ts(a));
 const permErr=e=>/perm|denied|forbid|refus/i.test(String(e?.code||'')+String(e?.message||''));
@@ -440,7 +456,7 @@ function drawOrg(o){const ps=people.filter(p=>p.orgId===o.id).sort((a,b)=>a.name
  ${ps.length?`<div class="rows glass">${ps.map(p=>perRow(p)).join('')}</div>`:'<div class="empty card glass"><b>Пока никого нет</b><p>Добавьте человека, чтобы сохранять его замеры.</p></div>'}`;
  $('addPer').onclick=()=>editEntity('person',null,o.id);$('edOrg').onclick=()=>editEntity('org',o);
  $('delOrg').onclick=async e=>{const rs=recs.filter(r=>ps.some(p=>p.id===r.personId));
-  if(!armed('delOrg',e.target,'',ps.length?`Удалить вместе с ${ps.length} чел. и ${rs.length} замерами?`:'Точно удалить?'))return;
+  if(!await ask('Удалить учреждение «'+o.name+'»?',ps.length?`Вместе с ним удалятся ${ps.length} ${ruN(ps.length,'человек','человека','человек')} и ${rs.length} ${ruN(rs.length,'замер','замера','замеров')}. Отменить это нельзя.`:'Отменить это нельзя.','Удалить'))return;
   try{await fb.delMany([...rs.map(r=>U+'/records/'+r.id),...ps.map(p=>U+'/people/'+p.id),U+'/orgs/'+o.id]);
    rs.filter(r=>r.shareId).forEach(r=>fb.doc('shares/'+r.shareId).delete().catch(()=>{}));location.hash='home';toast('Учреждение удалено')}catch(err){toast('Не удалось удалить','e')}}}
 function drawPerson(p){const o=orgById(p.orgId),rs=recsOf(p.id);
@@ -449,7 +465,7 @@ function drawPerson(p){const o=orgById(p.orgId),rs=recsOf(p.id);
  <div class="btns"><button class="b p" id="newRec">+ Новый замер</button><button class="b" id="edPer">Изменить</button><button class="b d" id="delPer">Удалить</button></div></div>
  ${rs.length?`<p class="note" style="margin:0 4px 8px">«Новый замер» подставит прошлые цифры: поменяйте только то, что изменилось.</p><div class="rows glass" id="rl">${rs.map(recRow).join('')}</div>`:'<div class="empty card glass"><b>Замеров пока нет</b><p>Нажмите «Новый замер».</p></div>'}`;
  $('newRec').onclick=()=>startNew(p.id);$('edPer').onclick=()=>editEntity('person',p);
- $('delPer').onclick=async e=>{if(!armed('delPer',e.target,'',rs.length?`Удалить вместе с ${rs.length} замерами?`:'Точно удалить?'))return;
+ $('delPer').onclick=async e=>{if(!await ask('Удалить «'+p.name+'»?',rs.length?`Вместе с человеком удалятся ${rs.length} ${ruN(rs.length,'замер','замера','замеров')}. Отменить это нельзя.`:'Отменить это нельзя.','Удалить'))return;
   try{await fb.delMany([...rs.map(r=>U+'/records/'+r.id),U+'/people/'+p.id]);rs.filter(r=>r.shareId).forEach(r=>fb.doc('shares/'+r.shareId).delete().catch(()=>{}));
    location.hash=o?'org/'+o.id:'home';toast('Удалено')}catch(err){toast('Не удалось удалить','e')}};
  const rl=$('rl');if(rl)rl.onclick=e=>{const b=e.target.closest('[data-rid]');if(b)openRec(b.dataset.rid)}}
@@ -487,8 +503,8 @@ function applyPrev(force){const all=recsOf(st.personId);const last=all.find(r=>r
  if(!last){st.inputs=[];return}
  if(force||!st.inputs.some(x=>String(x??'').trim())){if(prodOf(last.type))st.type=last.type;st.age=last.age||st.age;st.sleeve=last.sleeve||st.sleeve;
   const p=prodOf(st.type);st.inputs=p.items.map(it=>{const i=(last.names||[]).indexOf(it.n);return i<0?'':String(last.inputs[i]??'')})}}
-function startNew(personId){const p=perById(personId);if(st.dirty&&!arm.load){arm.load=1;setTimeout(()=>arm.load=0,3500);toast('В форме несохранённый замер. Нажмите ещё раз, чтобы заменить');return}
- arm.load=0;st={...st,orgId:p.orgId,personId,editId:null,inputs:[],dirty:false};applyPrev(true);saveDraft();location.hash='create';
+async function startNew(personId){const p=perById(personId);if(st.dirty&&!await ask('Заменить несохранённый замер?','В форме есть несохранённые цифры. Они пропадут.','Заменить'))return;
+st={...st,orgId:p.orgId,personId,editId:null,inputs:[],dirty:false};applyPrev(true);saveDraft();location.hash='create';
  if(recsOf(personId).length)toast('Подставлены прошлые цифры: поменяйте то, что изменилось')}
 function drawForm(){
  if(!prodOf(st.type))st.type=S.products[0]?.n||'';if(!S.ages.some(a=>a.n===st.age))st.age=S.ages[0]?.n||'';
@@ -499,8 +515,9 @@ function drawForm(){
  $('fPer').innerHTML=st.orgId?'<option value="">— выберите —</option>'+ps.map(p=>`<option value="${esc(p.id)}"${p.id===st.personId?' selected':''}>${esc(p.name)}</option>`).join('')+'<option value="+">+ Новый человек…</option>':'<option value="">сначала учреждение</option>';
  $('fPer').disabled=!st.orgId;
  seg($('sType'),S.products.map(p=>p.n),st.type,o=>{if(o===st.type)return;
-  if(st.inputs.some(x=>String(x??'').trim())&&!arm.type){arm.type=1;toast('У другого изделия свои мерки. Нажмите ещё раз, чтобы сменить');setTimeout(()=>arm.type=0,3500);return}
-  arm.type=0;st.type=o;st.inputs=[];if(st.personId&&!st.editId){const l=recsOf(st.personId).find(r=>r.type===o);if(l)applyPrev(true)}touch();drawForm()});
+  if(st.inputs.some(x=>String(x??'').trim())){ask('Сменить изделие на «'+o+'»?','У другого изделия свои мерки, введённые цифры пропадут.','Сменить').then(y=>{if(y){st.inputs=[];seg_type(o)}});return}
+  seg_type(o)});
+ const seg_type=o=>{st.type=o;st.inputs=[];if(st.personId&&!st.editId){const l=recsOf(st.personId).find(r=>r.type===o);if(l)applyPrev(true)}touch();drawForm()};
  seg($('sAge'),S.ages.map(a=>a.n),st.age,o=>{st.age=o;touch();drawForm()});
  seg($('sSleeve'),SLEEVES,st.sleeve,o=>{st.sleeve=o;touch();drawForm()});
  $('sleeveBox').hidden=!hasSleeve(st.type);
@@ -553,7 +570,7 @@ $('ms').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)retur
 $('ms').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const i=+e.target.dataset.i;e.preventDefault();const n=$('in'+(i+1));n?n.focus():e.target.blur()});
 let lastFocus=-1;
 $('ms').addEventListener('focusin',e=>{if(e.target.tagName!=='INPUT')return;lastFocus=+e.target.dataset.i;if(innerWidth<=860)setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
-$('clear').onclick=e=>{if((st.dirty||st.inputs.some(x=>String(x??'').trim()))&&!armed('clear',e.target,'','Точно очистить?'))return;
+$('clear').onclick=async e=>{if((st.dirty||st.inputs.some(x=>String(x??'').trim()))&&!await ask('Очистить форму?','Все введённые цифры пропадут.','Очистить'))return;
  st={...st,inputs:[],editId:null,dirty:false};drawForm();saveDraft()};
 $('cpRes').onclick=()=>copy(recText(recordFromForm()));
 
@@ -567,8 +584,8 @@ async function save(asNew,btn){
  if(!r.inputs.some(x=>x!=='')){toast('Заполните хотя бы одну мерку','e');$('in0')?.focus();return}
  const bi=r.inputs.findIndex(x=>Number.isNaN(num(x)));if(bi>=0){toast('В поле «'+r.names[bi]+'» не число','e');$('in'+bi).focus();return}
  const wc=checks().filter(Boolean).length;
- if(wc&&!arm.save){arm.save=1;setTimeout(()=>arm.save=0,4000);toast(`Есть подозрительные значения: ${wc}. Нажмите ещё раз, чтобы сохранить`,'e');return}
- arm.save=0;$('save').disabled=$('saveNew').disabled=true;const now=Date.now();
+ if(wc&&!await ask('Сохранить с подозрительными значениями?',`Проверьте мерки с пометкой ⚠ (${wc}). Если всё верно, сохраните.`,'Сохранить',false))return;
+$('save').disabled=$('saveNew').disabled=true;const now=Date.now();
  try{
   if(st.editId&&!asNew){const old=recs.find(x=>x.id===st.editId)||{};const data={...r,createdAt:old.createdAt||now,updatedAt:now,shareId:old.shareId||null};
    await fb.doc(U+'/records/'+st.editId).set(data);if(old.shareId)await putShare(old.shareId,{id:st.editId,...data})}
@@ -643,15 +660,15 @@ const closeDlg=()=>{$('dlg').hidden=true;document.body.style.overflow='';openId=
 $('dClose').onclick=closeDlg;$('dlg').onclick=e=>{if(e.target===$('dlg'))closeDlg()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('dlg').hidden)closeDlg();if(!$('ed').hidden)closeEd()}});
 const cur=()=>recs.find(x=>x.id===openId);
-function loadToForm(r,asNew){if(st.dirty&&!arm.load){arm.load=1;setTimeout(()=>arm.load=0,3500);toast('В форме несохранённый замер. Нажмите ещё раз, чтобы заменить');return}
- arm.load=0;const p=prodOf(r.type)||S.products[0];if(!prodOf(r.type))toast('Изделия «'+r.type+'» нет в настройках','e');
+async function loadToForm(r,asNew){if(st.dirty&&!await ask('Заменить несохранённый замер?','В форме есть несохранённые цифры. Они пропадут.','Заменить'))return false;
+const p=prodOf(r.type)||S.products[0];if(!prodOf(r.type))toast('Изделия «'+r.type+'» нет в настройках','e');
  const per=perById(r.personId);
  st={orgId:per?.orgId||'',personId:per?.id||'',type:p.n,age:r.age||S.ages[0]?.n,sleeve:r.sleeve||'Короткий',inputs:p.items.map(it=>{const i=(r.names||[]).indexOf(it.n);return i<0?'':String(r.inputs[i]??'')}),editId:asNew?null:r.id,dirty:!!asNew};
- saveDraft();closeDlg();location.hash='create';route()}
+ saveDraft();closeDlg();location.hash='create';route();return true}
 $('dEdit').onclick=()=>{const r=cur();if(r)loadToForm(r,false)};
-$('dNew').onclick=()=>{const r=cur();if(r){loadToForm(r,true);toast('Новый замер на основе прошлого: поменяйте нужные цифры')}};
+$('dNew').onclick=async()=>{const r=cur();if(r&&await loadToForm(r,true)){toast('Новый замер на основе прошлого: поменяйте нужные цифры')}};
 $('dCopy').onclick=()=>{const r=cur();if(r)copy(recText({...r,name:recTitle(r),org:recOrg(r)}))};
-$('dDel').onclick=async e=>{if(!armed('dDel',e.target,'','Точно удалить?'))return;const r=cur();if(!r)return;const {id,...data}=r;
+$('dDel').onclick=async e=>{const r=cur();if(!r)return;if(!await ask('Удалить замер?',`${recTitle(r)}, ${r.type}, ${dt(ts(r))}.`,'Удалить'))return;const {id,...data}=r;
  try{await fb.doc(U+'/records/'+id).delete();if(r.shareId)fb.doc('shares/'+r.shareId).delete().catch(()=>{});if(st.editId===id){st.editId=null;saveDraft()}closeDlg();
   toast('Замер удалён','','Отменить',async()=>{try{await fb.doc(U+'/records/'+id).set({...data,shareId:null});toast('Восстановлено')}catch(err){toast('Не удалось восстановить','e')}})}
  catch(err){toast('Не удалось удалить','e')}};
@@ -673,7 +690,7 @@ $('dShare').onclick=async()=>{const r=cur();if(!r)return;let sid=r.shareId;
   if(navigator.share){try{await navigator.share({title:'Лекало: '+recTitle(r),url});return}catch(e){if(e?.name==='AbortError')return}}
   copy(url);toast('Ссылка скопирована. По ней видно только этот замер')}
  catch(e){console.error(e);toast(permErr(e)?'База не разрешила: обновите правила Firestore':'Не удалось создать ссылку','e')}};
-$('dUnshare').onclick=async e=>{if(!armed('unsh',e.target,'','Точно закрыть?'))return;const r=cur();if(!r?.shareId)return;
+$('dUnshare').onclick=async e=>{if(!await ask('Закрыть ссылку?','Все, кому вы её отправили, больше не смогут открыть этот замер.','Закрыть'))return;const r=cur();if(!r?.shareId)return;
  try{await fb.doc('shares/'+r.shareId).delete();await fb.doc(U+'/records/'+r.id).set({shareId:null},true);$('dUnshare').hidden=true;$('dShare').textContent='Поделиться';toast('Ссылка больше не работает')}catch(err){toast('Не удалось','e')}};
 async function showShare(sid){shareMode=true;route();const el=$('v-share');setSt('Просмотр по ссылке','ro');
  el.innerHTML='<div class="card glass"><p class="note">Загружаю…</p></div>';
@@ -720,20 +737,20 @@ $('pName').oninput=e=>{E.products[eSel].n=e.target.value;sDirty()};
 $('pSleeve').onchange=e=>{E.products[eSel].sleeve=e.target.checked;sDirty()};
 $('pAddItem').onclick=()=>{E.products[eSel].items.push(I('Новая мерка',0,1));sDirty();drawProduct();const ins=$('pItems').querySelectorAll('input[data-f=n]');const l=ins[ins.length-1];l.focus();l.select()};
 $('pAdd').onclick=()=>{let n='Новое изделие',k=2;while(E.products.some(p=>p.n===n))n='Новое изделие '+k++;E.products.push({n,sleeve:false,items:[I('Обхват талии','k',4)]});sDirty();location.hash='settings/product/'+(E.products.length-1);setTimeout(()=>{$('pName').focus();$('pName').select()},50)};
-$('pDel').onclick=e=>{if(E.products.length<2){toast('Должно остаться хотя бы одно изделие','e');return}if(!armed('pDel',e.target,'','Точно удалить?'))return;E.products.splice(eSel,1);eSel=0;sDirty();location.hash='settings/products'};
+$('pDel').onclick=async e=>{if(E.products.length<2){toast('Должно остаться хотя бы одно изделие','e');return}if(!await ask('Удалить изделие «'+E.products[eSel].n+'»?','Старые замеры этого изделия останутся, но новые сделать будет нельзя. Изменение вступит в силу после «Сохранить».','Удалить'))return;E.products.splice(eSel,1);eSel=0;sDirty();location.hash='settings/products'};
 $('aItems').addEventListener('input',e=>{const row=e.target.closest('[data-a]');if(!row)return;const a=E.ages[+row.dataset.a];
  if(e.target.dataset.f==='n')a.n=e.target.value;if(e.target.dataset.f==='k')a.k=num(e.target.value)??0;sDirty()});
 $('aItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;if(E.ages.length<2){toast('Нужна хотя бы одна группа','e');return}E.ages.splice(+e.target.closest('[data-a]').dataset.a,1);sDirty();drawSettings()});
 $('aAdd').onclick=()=>{E.ages.push({n:'Новая группа',k:0});sDirty();drawSettings()};
 $('sleeveA').oninput=e=>{E.sleeveA=num(e.target.value)??0;sDirty()};
-$('sReset').onclick=e=>{if(!armed('sReset',e.target,'','Точно вернуть?'))return;E=clone(DEF);sDirty();drawSettings();toast('Стандартные значения подставлены. Нажмите «Сохранить»')};
-$('sUndo').onclick=()=>{E=null;$('sBar').hidden=true;$('main').classList.remove('cr');if(/^#settings\/product\//.test(location.hash)&&!S.products[eSel])location.hash='settings/products';else drawSettings()};
+$('sReset').onclick=async e=>{if(!await ask('Вернуть стандартные формулы?','Все ваши изделия, мерки и припуски заменятся стандартными.','Вернуть'))return;E=clone(DEF);sDirty();drawSettings();toast('Стандартные значения подставлены. Нажмите «Сохранить»')};
+$('sUndo').onclick=async()=>{if(!await ask('Отменить изменения?','Несохранённые правки в настройках пропадут.','Отменить правки'))return;E=null;$('sBar').hidden=true;$('main').classList.remove('cr');if(/^#settings\/product\//.test(location.hash)&&!S.products[eSel])location.hash='settings/products';else drawSettings()};
 $('sSave').onclick=async()=>{
  const names=E.products.map(p=>p.n.trim());if(names.some(n=>!n)||new Set(names).size!==names.length){toast('У изделий должны быть разные непустые названия','e');return}
  for(const p of E.products){p.n=p.n.trim();p.items=p.items.filter(it=>it.n.trim());p.items.forEach(it=>{it.n=it.n.trim();if(!(+it.d))it.d=1})}
  E.ages=E.ages.filter(a=>a.n.trim()).map(a=>({n:a.n.trim(),k:+a.k||0}));
  const out=clone(E);delete out.__d;try{await fb.doc(U+'/settings/main').set(out);delete E.__d;$('sBar').hidden=true;$('main').classList.remove('cr');toast('Настройки сохранены')}catch(err){console.error(err);toast(permErr(err)?'База не разрешила: обновите правила Firestore':'Не удалось сохранить','e')}};
-$('out').onclick=()=>fb.signOut();
+$('out').onclick=async()=>{if(await ask('Выйти из аккаунта?',st.dirty?'Несохранённый замер останется в форме на этом устройстве.':'','Выйти',false))fb.signOut()};
 
 /* ---------- База и вход ---------- */
 const setSt=(t,c)=>{$('stTxt').textContent=t;$('dot').className='dot '+(c||'')};
@@ -774,7 +791,7 @@ const redraw=()=>{if(!$('v-list').hidden)drawList();if(!$('v-create').hidden&&!$
 route();
 
 /* ---------- Автообновление (в т.ч. для иконки на экране «Домой») ---------- */
-const APP_VER='2026-12-15-4';
+const APP_VER='2026-12-15-5';
 let verAsk=false;
 async function checkVer(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
  const m=t.match(/APP_VER='([^']+)'/);if(!m||m[1]===APP_VER)return;
