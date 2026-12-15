@@ -2,4 +2,4 @@
 
 Расчёт выкроек для гимнастических комбинезонов, купальников и лосин по меркам.
 
-Страница на GitHub Pages, данные в Firebase Firestore (коллекция `patterns`). Правила доступа: `firestore.rules`.
+Страница на GitHub Pages, вход по почте и паролю (Firebase Auth), данные в Firestore: `users/{uid}/records`, каждый видит только свои. Правила доступа: `firestore.rules`.

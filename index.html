@@ -118,11 +118,26 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
 <header class="wrap">
  <div class="top">
   <div><h1><span>Лекало</span></h1><p class="sub">Расчёт выкроек по меркам</p></div>
-  <span class="chip glass" id="status"><i class="dot" id="dot"></i><span id="stTxt">Подключаю базу…</span></span>
+  <div class="btns" style="align-items:center"><span class="chip glass" id="status"><i class="dot" id="dot"></i><span id="stTxt">Подключаю базу…</span></span><button class="chip glass sortb" id="out" hidden style="min-height:36px">Выйти</button></div>
  </div>
 </header>
 
 <main class="wrap" id="main">
+<section id="v-login" hidden>
+ <form class="card glass" id="lf" style="max-width:420px;margin:24px auto 0;display:grid;gap:10px" novalidate>
+  <h2 id="lTitle" style="margin:0">Вход</h2>
+  <p class="note" id="lNote">Войдите, чтобы видеть и сохранять свои лекала.</p>
+  <label class="lbl" for="em">Почта</label>
+  <input class="in" id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
+  <label class="lbl" for="pw">Пароль</label>
+  <input class="in" id="pw" type="password" autocomplete="current-password" minlength="6" required>
+  <button class="b p" id="lGo" type="submit" style="margin-top:6px">Войти</button>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">
+   <button class="sortb" type="button" id="lMode">Создать аккаунт</button>
+   <button class="sortb" type="button" id="lReset">Забыли пароль?</button>
+  </div>
+ </form>
+</section>
 <section id="v-home">
  <div class="tools">
   <input type="search" class="in glass" id="q" placeholder="Поиск по имени, изделию, возрасту" enterkeyhint="search">
@@ -183,7 +198,7 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
 </section>
 </main>
 
-<nav class="tabs glass" aria-label="Разделы">
+<nav class="tabs glass" id="tabs" aria-label="Разделы" hidden>
  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Лекала</a>
  <a href="#create" data-v="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Создать</a>
  <a href="#export" data-v="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Экспорт</a>
@@ -253,7 +268,7 @@ let sortMode='new';try{sortMode=localStorage.getItem('lecalo-sort')||'new'}catch
 const saveDraft=()=>{try{localStorage.setItem('lecalo-draft',JSON.stringify(st))}catch(e){}};
 // Анонимный идентификатор устройства вместо аккаунта
 let myId='';try{myId=localStorage.getItem('lecalo-device')||'';if(!myId){myId='d'+Math.random().toString(36).slice(2,12);localStorage.setItem('lecalo-device',myId)}}catch(e){}
-let recs=[],db=null,filter='Все',openId=null;
+let COL='',recs=[],db=null,filter='Все',openId=null;
 let confirmType=null,confirmLoad=false,clearArm=false,delArm=false,tT;
 
 /* ---------- Уведомления ---------- */
@@ -262,7 +277,9 @@ function toast(t,kind,btn,fn){const el=$('toast');$('tTxt').textContent=t;el.cla
  clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),btn?6000:2800)}
 
 /* ---------- Навигация ---------- */
-function route(){const v=['home','create','export'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+let authed=false;
+function route(){$('v-login').hidden=authed;$('tabs').hidden=!authed;if(!authed){for(const s of ['home','create','export'])$('v-'+s).hidden=true;return}
+ const v=['home','create','export'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
  for(const s of ['home','create','export'])$('v-'+s).hidden=s!==v;
  for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.dataset.v===v);
  $('main').classList.toggle('cr',v==='create');scrollTo(0,0)}
@@ -318,9 +335,9 @@ async function save(asNew){
  $('save').disabled=$('saveNew').disabled=true;const now=Date.now();
  try{
   if(st.editId&&!asNew){const old=recs.find(x=>x.id===st.editId)||{};
-   await db.doc('patterns/'+st.editId).set({...r,author:old.author||myId,createdAt:old.createdAt||now,updatedAt:now,editor:myId})}
+   await db.doc(COL+'/'+st.editId).set({...r,author:old.author||myId,createdAt:old.createdAt||now,updatedAt:now,editor:myId})}
   else{const id='p'+now.toString(36)+Math.random().toString(36).slice(2,7);
-   await db.doc('patterns/'+id).set({...r,author:myId,createdAt:now,updatedAt:now});st.editId=id}
+   await db.doc(COL+'/'+id).set({...r,author:myId,createdAt:now,updatedAt:now});st.editId=id}
   st.dirty=false;saveDraft();drawForm();toast('Сохранено, видно всем','','К списку',()=>{location.hash='home'})
  }catch(e){console.error(e);toast(permErr(e)?'База не разрешила запись: проверьте правила Firestore':'Не удалось сохранить: '+(e?.message||'нет сети'),'e')}
  finally{$('save').disabled=$('saveNew').disabled=false}}
@@ -372,8 +389,8 @@ function download(filename,data){try{
 $('dTxt').onclick=()=>{const r=recs.find(x=>x.id===openId);if(r)download((r.name||'lekalo').replace(/[\\/:*?"<>|]+/g,'_')+'.txt',recText(r))};
 $('dDel').onclick=async()=>{if(!delArm){delArm=true;$('dDel').textContent='Точно удалить?';return}
  const r=recs.find(x=>x.id===openId);if(!r||!db)return;const {id,...data}=r;
- try{await db.doc('patterns/'+id).delete();if(st.editId===id){st.editId=null;saveDraft();drawForm()}closeDlg();
-  toast('Лекало удалено','','Отменить',async()=>{try{await db.doc('patterns/'+id).set(data);toast('Восстановлено')}catch(e){toast('Не удалось восстановить','e')}})}
+ try{await db.doc(COL+'/'+id).delete();if(st.editId===id){st.editId=null;saveDraft();drawForm()}closeDlg();
+  toast('Лекало удалено','','Отменить',async()=>{try{await db.doc(COL+'/'+id).set(data);toast('Восстановлено')}catch(e){toast('Не удалось восстановить','e')}})}
  catch(e){toast(permErr(e)?'Нет прав на удаление':'Не удалось удалить','e')}};
 
 /* ---------- Экспорт ---------- */
@@ -386,17 +403,40 @@ $('cpCsv').onclick=()=>recs.length?copy(csv().slice(1)):toast('Пока нече
 const drawExport=()=>{$('eCount').textContent=`Записей в базе: ${recs.length}`};
 drawExport();
 
-/* ---------- База (Firebase Firestore) ---------- */
+/* ---------- База и вход (Firebase) ---------- */
 const setSt=(t,c)=>{$('stTxt').textContent=t;$('dot').className='dot '+(c||'')};
+// Старые записи из прошлых экспериментов могут быть в другом виде: приводим к общему
+function norm(d){const r={...d};r.name=r.name??r.title??r.clientName??'';
+ if(!Array.isArray(r.names)){const skip=new Set(['id','name','title','type','age','sleeve','createdAt','updatedAt','author','editor']);
+  const ks=Object.keys(d).filter(k=>!skip.has(k)&&(typeof d[k]==='string'||typeof d[k]==='number'));
+  r.names=ks;r.inputs=ks.map(k=>String(d[k]));r.results=ks.map(()=>null)}
+ const t=x=>x&&typeof x.toMillis==='function'?x.toMillis():typeof x==='number'?x:typeof x==='string'?Date.parse(x)||0:0;
+ r.createdAt=t(d.createdAt);r.updatedAt=t(d.updatedAt);r.type=r.type||'Запись';r.age=r.age||'';return r}
+const authErr=e=>{const c=String(e?.code||'');return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Неверная почта или пароль':
+ /email-already-in-use/.test(c)?'Такая почта уже зарегистрирована, войдите':/weak-password/.test(c)?'Пароль слишком короткий, нужно от 6 символов':
+ /invalid-email/.test(c)?'Почта написана с ошибкой':/too-many-requests/.test(c)?'Слишком много попыток, подождите немного':
+ /operation-not-allowed/.test(c)?'Вход по почте выключен в настройках Firebase':/network/.test(c)?'Нет сети':'Не получилось: '+(e?.message||c)};
+let signUp=false,unsub=null;
+const drawLogin=()=>{$('lTitle').textContent=signUp?'Новый аккаунт':'Вход';$('lGo').textContent=signUp?'Создать аккаунт':'Войти';
+ $('lMode').textContent=signUp?'У меня уже есть аккаунт':'Создать аккаунт';$('pw').autocomplete=signUp?'new-password':'current-password'};
+$('lMode').onclick=()=>{signUp=!signUp;drawLogin()};
 (()=>{
  const cfg=window.FIREBASE_CONFIG;
- if(!window.LecaloFB||!cfg||!cfg.projectId){setSt('База ещё не настроена','off');drawList();return}
- const t=setTimeout(()=>{if(!recs.length)setSt('База отвечает долго…','ro')},10000);
- try{db=window.LecaloFB.init(cfg)}catch(e){console.error(e);clearTimeout(t);setSt('Ошибка настройки базы','off');drawList();return}
- db.watch('patterns',list=>{clearTimeout(t);recs=list;
-  setSt(`Общая база · ${recs.length}`,'on');
-  drawList();drawExport();if(openId&&!recs.find(x=>x.id===openId))closeDlg()},
- err=>{clearTimeout(t);console.error(err);setSt(permErr(err)?'База закрыта: нужны правила доступа':'Ошибка связи с базой','off');drawList()});
+ if(!window.LecaloFB||!cfg||!cfg.projectId){setSt('База ещё не настроена','off');return}
+ let fb;try{fb=window.LecaloFB.init(cfg)}catch(e){console.error(e);setSt('Ошибка настройки базы','off');return}
+ $('lf').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(),pw=$('pw').value;
+  if(!em||pw.length<6){toast(!em?'Введите почту':'Пароль от 6 символов','e');return}
+  $('lGo').disabled=true;try{await (signUp?fb.signUp(em,pw):fb.signIn(em,pw));$('pw').value=''}catch(err){toast(authErr(err),'e')}finally{$('lGo').disabled=false}};
+ $('lReset').onclick=async()=>{const em=$('em').value.trim();if(!em){toast('Сначала введите почту','e');$('em').focus();return}
+  try{await fb.reset(em);toast('Письмо для смены пароля отправлено')}catch(err){toast(authErr(err),'e')}};
+ $('out').onclick=()=>fb.signOut();
+ fb.onUser(u=>{unsub&&unsub();unsub=null;recs=[];authed=!!u;$('out').hidden=!u;
+  if(!u){db=null;COL='';setSt('Не выполнен вход','ro');closeDlg();route();drawList();drawExport();return}
+  db=fb;COL='users/'+u.uid+'/records';myId=u.uid;setSt(u.email||'Вход выполнен','ro');route();
+  const t=setTimeout(()=>{if(!recs.length)setSt('База отвечает долго…','ro')},10000);
+  unsub=fb.watch(COL,list=>{clearTimeout(t);recs=list.map(norm);setSt(`${u.email} · ${recs.length}`,'on');
+   drawList();drawExport();if(openId&&!recs.find(x=>x.id===openId))closeDlg()},
+  err=>{clearTimeout(t);console.error(err);setSt(permErr(err)?'База закрыта: нужны правила доступа':'Ошибка связи с базой','off');drawList()})});
 })();
 }
 </script>
