@@ -124,6 +124,8 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 .wcount{font-size:13px;font-weight:600;color:light-dark(#b25e00,#ffb340)}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin:0 4px 6px}
 .crumbs a{color:var(--accT);text-decoration:none;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 14px 6px 10px;border-radius:99px;font-weight:650;font-size:15px;color:var(--accT);text-decoration:none;margin-right:6px}
+.back svg{width:18px;height:18px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .head h2{margin:0;font-size:26px}
 .rows{border-radius:22px;overflow:hidden}
@@ -196,7 +198,7 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 <section id="v-create" hidden>
  <div class="grid">
   <div class="card glass">
-   <h2 id="cTitle">Новый замер</h2>
+   <div class="crumbs" id="fBack" style="margin:-4px 0 8px"></div><h2 id="cTitle">Новый замер</h2>
    <div class="two">
     <div><label class="lbl" for="fOrg">Учреждение</label><select class="in" id="fOrg" style="margin:6px 0 12px"></select></div>
     <div><label class="lbl" for="fPer">Человек</label><select class="in" id="fPer" style="margin:6px 0 12px"></select></div>
@@ -411,8 +413,9 @@ function perRow(p,withOrg){const rs=recsOf(p.id),l=rs[0];
  return `<a class="row" href="#person/${esc(p.id)}"><span class="av">${esc(ini(p.name))}</span><span class="tx"><b>${esc(p.name)}</b><small>${withOrg?esc(orgById(p.orgId)?.name||'')+' · ':''}${rs.length?`${rs.length} ${ruN(rs.length,'замер','замера','замеров')}, последний ${esc(dt(ts(l)))}`:'нет замеров'}${p.note?' · '+esc(p.note):''}</small></span><span class="chev">›</span></a>`}
 function recRow(r){const f=(r.inputs||[]).filter(x=>String(x).trim()).length;
  return `<button class="row" data-rid="${esc(r.id)}"><span class="tag ${tcls(r.type)}">${esc(r.type)}</span><span class="tx"><b>${esc(dt(ts(r)))}</b><small>${esc(r.age||'')}${r.sleeve?', рукав '+esc(String(r.sleeve).toLowerCase()):''} · ${f} из ${(r.names||[]).length} мерок${r.shareId?' · есть ссылка':''}</small></span><span class="chev">›</span></button>`}
+const backBtn=(href,label)=>`<a class="back glass" href="${esc(href)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>${esc(label||'Назад')}</a>`;
 function drawOrg(o){const ps=people.filter(p=>p.orgId===o.id).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
- $('v-list').innerHTML=`<div class="crumbs"><a href="#home">Учреждения</a> ›</div>
+ $('v-list').innerHTML=`<div class="crumbs">${backBtn('#home','Учреждения')}</div>
  <div class="head"><div><h2>${esc(o.name)}</h2>${o.note?`<p class="note">${esc(o.note)}</p>`:''}</div>
  <div class="btns"><button class="b p" id="addPer">+ Человек</button><button class="b" id="edOrg">Изменить</button><button class="b d" id="delOrg">Удалить</button></div></div>
  ${ps.length?`<div class="rows glass">${ps.map(p=>perRow(p)).join('')}</div>`:'<div class="empty card glass"><b>Пока никого нет</b><p>Добавьте человека, чтобы сохранять его замеры.</p></div>'}`;
@@ -422,7 +425,7 @@ function drawOrg(o){const ps=people.filter(p=>p.orgId===o.id).sort((a,b)=>a.name
   try{await fb.delMany([...rs.map(r=>U+'/records/'+r.id),...ps.map(p=>U+'/people/'+p.id),U+'/orgs/'+o.id]);
    rs.filter(r=>r.shareId).forEach(r=>fb.doc('shares/'+r.shareId).delete().catch(()=>{}));location.hash='home';toast('Учреждение удалено')}catch(err){toast('Не удалось удалить','e')}}}
 function drawPerson(p){const o=orgById(p.orgId),rs=recsOf(p.id);
- $('v-list').innerHTML=`<div class="crumbs"><a href="#home">Учреждения</a> › ${o?`<a href="#org/${esc(o.id)}">${esc(o.name)}</a> ›`:''}</div>
+ $('v-list').innerHTML=`<div class="crumbs">${backBtn(o?'#org/'+o.id:'#home',o?o.name:'Учреждения')}${o?'<a href="#home">Все учреждения</a>':''}</div>
  <div class="head"><div><h2>${esc(p.name)}</h2>${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div>
  <div class="btns"><button class="b p" id="newRec">+ Новый замер</button><button class="b" id="edPer">Изменить</button><button class="b d" id="delPer">Удалить</button></div></div>
  ${rs.length?`<p class="note" style="margin:0 4px 8px">«Новый замер» подставит прошлые цифры: поменяйте только то, что изменилось.</p><div class="rows glass" id="rl">${rs.map(recRow).join('')}</div>`:'<div class="empty card glass"><b>Замеров пока нет</b><p>Нажмите «Новый замер».</p></div>'}`;
@@ -432,7 +435,7 @@ function drawPerson(p){const o=orgById(p.orgId),rs=recsOf(p.id);
    location.hash=o?'org/'+o.id:'home';toast('Удалено')}catch(err){toast('Не удалось удалить','e')}};
  const rl=$('rl');if(rl)rl.onclick=e=>{const b=e.target.closest('[data-rid]');if(b)openRec(b.dataset.rid)}}
 function drawOther(){const rs=recs.filter(r=>!perById(r.personId)).sort((a,b)=>ts(b)-ts(a));
- $('v-list').innerHTML=`<div class="crumbs"><a href="#home">Учреждения</a> ›</div><div class="head"><div><h2>Без учреждения</h2><p class="note">Откройте замер и нажмите «Изменить», чтобы привязать его к человеку.</p></div></div>
+ $('v-list').innerHTML=`<div class="crumbs">${backBtn('#home','Учреждения')}</div><div class="head"><div><h2>Без учреждения</h2><p class="note">Откройте замер и нажмите «Изменить», чтобы привязать его к человеку.</p></div></div>
  ${rs.length?`<div class="rows glass" id="rl">${rs.map(r=>recRow(r).replace(/<b>(.*?)<\/b>/,`<b>${esc(r.name||'Без имени')} · $1</b>`)).join('')}</div>`:'<div class="empty"><p>Пусто</p></div>'}`;
  const rl=$('rl');if(rl)rl.onclick=e=>{const b=e.target.closest('[data-rid]');if(b)openRec(b.dataset.rid)}}
 
@@ -491,6 +494,7 @@ function drawForm(){
  $('ms').innerHTML=html+(g?'</div>':'');
  list.forEach((_,i)=>{$('in'+i).value=st.inputs[i]??''});
  $('total').textContent=list.length;
+ {const pp=perById(st.personId),oo=orgById(st.orgId);$('fBack').innerHTML=pp?backBtn('#person/'+pp.id,pp.name):oo?backBtn('#org/'+oo.id,oo.name):backBtn('#home','Учреждения')}
  $('cTitle').textContent=st.editId?'Изменение замера':'Новый замер';
  $('save').textContent=st.editId?'Сохранить изменения':'Сохранить';
  $('saveNew').hidden=!st.editId;$('dirty').hidden=!st.dirty;
