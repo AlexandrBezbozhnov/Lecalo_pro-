@@ -160,6 +160,10 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 .b.p.red{background:linear-gradient(135deg,#ff3b30,#e0458f);box-shadow:0 6px 18px -4px rgba(255,59,48,.5)}
 #cf .card{animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}
 @media(max-width:700px){#cf{align-items:center;padding:20px}#cf .card{border-radius:26px}}
+html,body{overscroll-behavior-y:none}
+.ptr{position:fixed;left:50%;top:0;z-index:50;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:grid;place-items:center;color:var(--mute);transform:translateY(-60px);pointer-events:none;opacity:0}
+.ptr svg{width:22px;height:22px}.ptr.go{color:var(--accT)}.ptr.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ptr.back{transition:transform .25s,opacity .25s}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
 .chk input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;accent-color:var(--acc)}
 #print{display:none}
@@ -338,6 +342,7 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-
 </div>
 <div class="vbar glass" id="vbar" hidden aria-live="polite"><b id="vHead">Слушаю…</b><span id="vTxt"></span><small id="vRes"></small></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"><span id="tTxt"></span><button id="tBtn" hidden></button></div>
+<div class="ptr glass" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
 <div id="print"></div>
 
 <script src="firebase-config.js?v=3"></script>
@@ -384,7 +389,7 @@ const ini=s=>String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('')
 const ruN=(n,a,b,c)=>{n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d===1?a:d>1&&d<5?b:c};
 
 /* ---------- Состояние ---------- */
-let ready=false,fb=null,uid=null,email='',U='',orgs=[],people=[],recs=[],authed=false,shareMode=false;
+let restored=[],ready=false,fb=null,uid=null,email='',U='',orgs=[],people=[],recs=[],authed=false,shareMode=false;
 let st={orgId:'',personId:'',type:'Комбинезон',age:'Малыш',sleeve:'Короткий',inputs:[],editId:null,dirty:false};
 try{const d=JSON.parse(localStorage.getItem('lecalo-draft2')||'null');if(d)st=Object.assign(st,d)}catch(e){}
 const saveDraft=()=>{try{localStorage.setItem('lecalo-draft2',JSON.stringify(st))}catch(e){}};
@@ -704,8 +709,9 @@ async function showShare(sid){shareMode=true;route();const el=$('v-share');setSt
 
 /* ---------- Настройки изделий и формул ---------- */
 let E=null,eSel=0,stSub='';
-const sDirty=()=>{E.__d=1;$('sBar').hidden=false;$('main').classList.add('cr')};
-function drawSettings(arg){if(!E){E=clone(S);$('sBar').hidden=true}
+const sDirty=()=>{E.__d=1;$('sBar').hidden=false;$('main').classList.add('cr');try{localStorage.setItem('lecalo-sdraft',JSON.stringify({uid,E}))}catch(e){}};
+const sClean=()=>{try{localStorage.removeItem('lecalo-sdraft')}catch(e){}};
+function drawSettings(arg){if(!E)E=clone(S);$('sBar').hidden=!E.__d;
  const parts=location.hash.slice(1).split('/');const sub=parts[1]||'',pi=+parts[2];
  const P={'':'st-home',products:'st-products',product:'st-product',ages:'st-ages',account:'st-account'};
  const cur=P[sub]&&!(sub==='product'&&!E.products[pi])?sub:'';
@@ -744,12 +750,12 @@ $('aItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;if
 $('aAdd').onclick=()=>{E.ages.push({n:'Новая группа',k:0});sDirty();drawSettings()};
 $('sleeveA').oninput=e=>{E.sleeveA=num(e.target.value)??0;sDirty()};
 $('sReset').onclick=async e=>{if(!await ask('Вернуть стандартные формулы?','Все ваши изделия, мерки и припуски заменятся стандартными.','Вернуть'))return;E=clone(DEF);sDirty();drawSettings();toast('Стандартные значения подставлены. Нажмите «Сохранить»')};
-$('sUndo').onclick=async()=>{if(!await ask('Отменить изменения?','Несохранённые правки в настройках пропадут.','Отменить правки'))return;E=null;$('sBar').hidden=true;$('main').classList.remove('cr');if(/^#settings\/product\//.test(location.hash)&&!S.products[eSel])location.hash='settings/products';else drawSettings()};
+$('sUndo').onclick=async()=>{if(!await ask('Отменить изменения?','Несохранённые правки в настройках пропадут.','Отменить правки'))return;sClean();E=null;$('sBar').hidden=true;$('main').classList.remove('cr');if(/^#settings\/product\//.test(location.hash)&&!S.products[eSel])location.hash='settings/products';else drawSettings()};
 $('sSave').onclick=async()=>{
  const names=E.products.map(p=>p.n.trim());if(names.some(n=>!n)||new Set(names).size!==names.length){toast('У изделий должны быть разные непустые названия','e');return}
  for(const p of E.products){p.n=p.n.trim();p.items=p.items.filter(it=>it.n.trim());p.items.forEach(it=>{it.n=it.n.trim();if(!(+it.d))it.d=1})}
  E.ages=E.ages.filter(a=>a.n.trim()).map(a=>({n:a.n.trim(),k:+a.k||0}));
- const out=clone(E);delete out.__d;try{await fb.doc(U+'/settings/main').set(out);delete E.__d;$('sBar').hidden=true;$('main').classList.remove('cr');toast('Настройки сохранены')}catch(err){console.error(err);toast(permErr(err)?'База не разрешила: обновите правила Firestore':'Не удалось сохранить','e')}};
+ const out=clone(E);delete out.__d;try{await fb.doc(U+'/settings/main').set(out);delete E.__d;sClean();$('sBar').hidden=true;$('main').classList.remove('cr');toast('Настройки сохранены')}catch(err){console.error(err);toast(permErr(err)?'База не разрешила: обновите правила Firestore':'Не удалось сохранить','e')}};
 $('out').onclick=async()=>{if(await ask('Выйти из аккаунта?',st.dirty?'Несохранённый замер останется в форме на этом устройстве.':'','Выйти',false))fb.signOut()};
 
 /* ---------- База и вход ---------- */
@@ -786,12 +792,37 @@ const redraw=()=>{if(!$('v-list').hidden)drawList();if(!$('v-create').hidden&&!$
   unsubs.push(fb.watch(U+'/orgs',l=>{orgs=l.map(o=>({...o,name:o.name||'Без названия'}));done();redraw()},fail));
   unsubs.push(fb.watch(U+'/people',l=>{people=l.map(p=>({...p,name:p.name||'Без имени'}));done();redraw()},fail));
   unsubs.push(fb.watch(U+'/records',l=>{recs=l.map(norm);done();redraw()},fail));
-  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...d};else S=clone(DEF);if(!E||!E.__d){E=null;if(!$('v-settings').hidden)drawSettings()}redraw()},()=>{}))});
+  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...d};else S=clone(DEF);if(!E||!E.__d){E=null;try{const dr=JSON.parse(localStorage.getItem('lecalo-sdraft')||'null');if(dr&&dr.uid===uid&&dr.E){E=dr.E;E.__d=1;restored.push('правки в настройках')}}catch(e){}if(!$('v-settings').hidden)drawSettings()}redraw()},()=>{}))});
 })();
 route();
 
+/* ---------- Обновление свайпом вниз ---------- */
+{const el=$('ptr'),TH=80;let y0=null,x0=0,dy=0,busy=false;
+ const blocked=()=>busy||!$('dlg').hidden||!$('ed').hidden||!$('cf').hidden||listening||
+  (document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))||(window.scrollY||document.documentElement.scrollTop)>0;
+ const set=(d,cls)=>{const t=Math.min(d*.5,90);el.classList.remove('back');el.style.opacity=Math.min(1,d/40);el.style.transform=`translateY(${t-50}px) rotate(${d*2}deg)`;el.classList.toggle('go',d>=TH)};
+ const reset=()=>{el.classList.add('back');el.classList.remove('go','spin');el.style.transform='translateY(-60px)';el.style.opacity=0;y0=null;dy=0};
+ addEventListener('touchstart',e=>{if(e.touches.length!==1||blocked()){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0];dy=t.clientY-y0;
+  if(dy<=0||Math.abs(t.clientX-x0)>dy||(window.scrollY||0)>0){if(dy<0||(window.scrollY||0)>0)reset();return}
+  if(e.cancelable)e.preventDefault();set(dy)},{passive:false});
+ addEventListener('touchend',async()=>{if(y0==null)return;const d=dy;if(d<TH){reset();return}
+  busy=true;el.classList.add('spin');el.style.transform='translateY(16px)';
+  // перед обновлением: всё несохранённое уже лежит в черновиках (замер и настройки)
+  if(st.dirty)saveDraft();
+  if(E&&E.__d)try{localStorage.setItem('lecalo-sdraft',JSON.stringify({uid,E}))}catch(e){}
+  if(!$('v-login').hidden)try{sessionStorage.setItem('lecalo-em',$('em').value)}catch(e){}
+  try{sessionStorage.setItem('lecalo-ptr','1')}catch(e){}
+  setTimeout(()=>location.reload(),250)});
+ addEventListener('touchcancel',reset);
+ try{const em=sessionStorage.getItem('lecalo-em');if(em){$('em').value=em;sessionStorage.removeItem('lecalo-em')}}catch(e){}
+ try{if(sessionStorage.getItem('lecalo-ptr')){sessionStorage.removeItem('lecalo-ptr');
+  if(st.dirty)restored.push('несохранённый замер');
+  setTimeout(()=>toast(restored.length?'Обновлено. Восстановлено: '+[...new Set(restored)].join(', '):'Обновлено'),2500)}}catch(e){}
+}
+
 /* ---------- Автообновление (в т.ч. для иконки на экране «Домой») ---------- */
-const APP_VER='2026-12-15-5';
+const APP_VER='2026-12-15-6';
 let verAsk=false;
 async function checkVer(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
  const m=t.match(/APP_VER='([^']+)'/);if(!m||m[1]===APP_VER)return;
