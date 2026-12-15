@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Лекало</title>
-<meta name="description" content="Лекало: расчёт выкроек для гимнастических комбинезонов, купальников и лосин по меркам.">
+<meta name="description" content="Лекало: расчёт выкроек для гимнастических купальников, комбинезонов и лосин по меркам.">
 <meta name="theme-color" content="#6d4cf5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d4cf5'/%3E%3Cstop offset='1' stop-color='%23e0458f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EЛ%3C/text%3E%3C/svg%3E">
 <style>
@@ -111,6 +111,56 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
 .toast button{border:0;background:none;color:var(--accT);font-weight:700;cursor:pointer;min-height:36px;flex:none}
 @media(max-width:600px){.m,.mh{grid-template-columns:minmax(0,1fr) 84px 62px;gap:8px}.m{padding:7px 10px}th,td{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Новое ---------- */
+select.in{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.m .pv{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.m.warn input{border-color:#ff9f0a}
+.m .wt{grid-column:1/-1;font-size:12.5px;color:light-dark(#b25e00,#ffb340);margin-top:-2px;line-height:1.3}
+.m.flash{animation:fl 1.2s}
+@keyframes fl{0%{background:color-mix(in srgb,var(--acc) 30%,transparent)}100%{background:transparent}}
+.wcount{font-size:13px;font-weight:600;color:light-dark(#b25e00,#ffb340)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin:0 4px 6px}
+.crumbs a{color:var(--accT);text-decoration:none;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.head h2{margin:0;font-size:26px}
+.rows{border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-top:1px solid var(--sep);background:none;width:100%;text-align:left;cursor:pointer;min-height:60px;color:inherit;text-decoration:none}
+.row:first-child{border-top:0}
+.row:active{background:var(--glass2)}
+.row .tx{flex:1;display:grid;gap:2px}
+.row b{font-size:17px;font-weight:650}
+.row small{color:var(--mute);font-size:13px}
+.row .chev{color:var(--mute);font-size:20px}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.av.org{border-radius:12px;background:linear-gradient(135deg,#0a6fd6,var(--acc))}
+.mic.on{background:linear-gradient(135deg,#ff3b30,#ff7a59);color:#fff;border-color:transparent;animation:pu 1.4s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 8px rgba(255,59,48,.18)}}
+.vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom));z-index:25;border-radius:20px;padding:12px 16px;width:min(520px,calc(100% - 24px));display:grid;gap:4px}
+@media(min-width:861px){.vbar{bottom:calc(90px + env(safe-area-inset-bottom))}}
+.vbar b{font-size:13px;color:var(--accT)}.vbar span{font-size:15px}
+.vbar small{color:var(--mute);font-size:12.5px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) 150px 70px 74px 36px;gap:6px;align-items:center;padding:6px 10px;border-top:1px solid var(--sep)}
+.set:first-child{border-top:0}
+.set .in{min-height:40px;padding:8px 10px;font-size:15px;border-radius:10px}
+.set .fx{display:flex;gap:4px}.set select.in{padding-right:24px;background-position:right 8px center;flex:1}
+.set .sh{font-size:12px;color:var(--mute);text-align:right}
+.ic{width:36px;height:36px;border-radius:50%;border:0;background:var(--glass2);cursor:pointer;color:var(--err);font-size:18px}
+@media(max-width:700px){.set.it{grid-template-columns:1fr 1fr 36px;grid-template-areas:"n n x" "s d d" "h h h"}.set.it>.n{grid-area:n}.set.it>.fx{grid-area:s}.set.it>.dv{grid-area:d}.set.it>.ic{grid-area:x}.set.it>.sh{grid-area:h;text-align:left}}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.chk input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;accent-color:var(--acc)}
+#print{display:none}
+@media print{
+ body{background:#fff!important;color:#000}
+ body>*:not(#print){display:none!important}
+ #print{display:block;font:12pt/1.4 -apple-system,system-ui,sans-serif;color:#000}
+ #print h1{font-size:22pt;margin:0 0 4px}#print p{margin:0 0 2px}
+ #print table{margin-top:14px}#print th,#print td{border-bottom:1px solid #bbb;font-size:11pt;padding:5px 6px;color:#000}
+ #print .ft{margin-top:18px;font-size:9pt;color:#666}
+ @page{margin:14mm}
+}
 </style>
 </head>
 <body>
@@ -118,7 +168,7 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
 <header class="wrap">
  <div class="top">
   <div><h1><span>Лекало</span></h1><p class="sub">Расчёт выкроек по меркам</p></div>
-  <div class="btns" style="align-items:center"><span class="chip glass" id="status"><i class="dot" id="dot"></i><span id="stTxt">Подключаю базу…</span></span><button class="chip glass sortb" id="out" hidden style="min-height:36px">Выйти</button></div>
+  <span class="chip glass" id="status"><i class="dot" id="dot"></i><span id="stTxt">Подключаю базу…</span></span>
  </div>
 </header>
 
@@ -126,7 +176,7 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
 <section id="v-login" hidden>
  <form class="card glass" id="lf" style="max-width:420px;margin:24px auto 0;display:grid;gap:10px" novalidate>
   <h2 id="lTitle" style="margin:0">Вход</h2>
-  <p class="note" id="lNote">Войдите, чтобы видеть и сохранять свои лекала.</p>
+  <p class="note">Войдите, чтобы видеть и сохранять свои лекала.</p>
   <label class="lbl" for="em">Почта</label>
   <input class="in" id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required>
   <label class="lbl" for="pw">Пароль</label>
@@ -138,70 +188,88 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
   </div>
  </form>
 </section>
-<section id="v-home">
- <div class="tools">
-  <input type="search" class="in glass" id="q" placeholder="Поиск по имени, изделию, возрасту" enterkeyhint="search">
-  <div class="seg" id="fType"></div>
- </div>
- <div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px">
-  <span class="lbl" id="cnt" style="padding:0"></span>
-  <button class="sortb" id="sort"></button>
- </div>
- <div id="list" class="list"></div>
-</section>
+
+<section id="v-share" hidden></section>
+
+<section id="v-list" hidden></section>
 
 <section id="v-create" hidden>
  <div class="grid">
   <div class="card glass">
-   <h2 id="cTitle">Новое лекало</h2>
+   <h2 id="cTitle">Новый замер</h2>
+   <div class="two">
+    <div><label class="lbl" for="fOrg">Учреждение</label><select class="in" id="fOrg" style="margin:6px 0 12px"></select></div>
+    <div><label class="lbl" for="fPer">Человек</label><select class="in" id="fPer" style="margin:6px 0 12px"></select></div>
+   </div>
+   <p class="note" id="prevNote" style="margin:-4px 4px 10px" hidden></p>
    <span class="lbl">Изделие</span><div class="seg" id="sType"></div>
    <span class="lbl">Возраст</span><div class="seg" id="sAge"></div>
    <div id="sleeveBox"><span class="lbl">Рукав</span><div class="seg" id="sSleeve"></div></div>
-   <label class="lbl" for="name">Имя или название</label>
-   <input type="text" class="in" id="name" placeholder="Например, Маша, купальник к турниру" autocomplete="off" enterkeyhint="next" autocapitalize="sentences" style="margin-top:6px">
-   <div style="margin-top:16px" class="mh"><span>Мерка</span><span>Замер, см</span><span>Лекало</span></div>
+   <div style="margin-top:6px" class="mh"><span>Мерка</span><span>Замер, см</span><span>Лекало</span></div>
    <div id="ms"></div>
   </div>
   <div class="card glass sum" id="sum">
    <div>
     <span class="lbl sec" style="padding:0">Заполнено</span>
     <div class="ring"><div class="big"><span id="filled">0</span><small> / <span id="total">0</span></small></div><div class="bar sec"><i id="barI"></i></div></div>
-    <span class="dirty" id="dirty" hidden>Не сохранено</span>
+    <span class="dirty" id="dirty" hidden>Не сохранено</span> <span class="wcount" id="wcount" hidden></span>
    </div>
    <div class="btns">
+    <button class="b mic" id="mic" title="Голосовой ввод">🎤<span class="sec">&nbsp;Голосом</span></button>
     <button class="b p" id="save">Сохранить</button>
-    <button class="b sec" id="saveNew" hidden>Как новую</button>
+    <button class="b sec" id="saveNew" hidden>Как новый замер</button>
    </div>
    <p class="note" id="sumTxt"></p>
    <div class="btns sec">
     <button class="b" id="cpRes">Копировать результат</button>
     <button class="b" id="clear">Очистить</button>
    </div>
-   <p class="note">Расчёт идёт сразу при вводе. Можно писать через запятую. «Далее» на клавиатуре переходит к следующей мерке.</p>
+   <p class="note sec">Голосом можно говорить подряд: «обхват груди шестьдесят четыре, талия пятьдесят два, рукав сорок». Если назвать только числа, они заполнят мерки по порядку с выбранного поля.</p>
   </div>
  </div>
 </section>
 
-<section id="v-export" hidden>
- <div class="grid">
-  <div class="card glass">
-   <h2>Экспорт</h2>
-   <p class="note" style="margin-bottom:14px">Все сохранённые лекала одной таблицей. CSV открывается в Excel, Numbers и Google Таблицах.</p>
-   <div class="btns"><button class="b p" id="dlCsv">Скачать CSV</button><button class="b" id="cpCsv">Скопировать CSV</button></div>
-   <p class="note" id="eCount" style="margin-top:14px"></p>
+<section id="v-settings" hidden>
+ <div class="card glass" style="margin-bottom:16px">
+  <h2>Изделия и формулы</h2>
+  <p class="note" style="margin-bottom:10px">Лекало = (замер − вычет) ÷ делитель. Вычетом может быть число, припуск по возрасту или поправка на длинный рукав. Старые замеры не пересчитываются, пока их не откроете и не сохраните.</p>
+  <div class="seg" id="pSel"></div>
+  <div class="two" style="align-items:end;margin-bottom:10px">
+   <div><label class="lbl" for="pName">Название изделия</label><input class="in" id="pName" style="margin-top:6px"></div>
+   <label class="chk"><input type="checkbox" id="pSleeve"> Есть рукав</label>
   </div>
+  <div class="grp" id="pItems"></div>
+  <div class="btns" style="margin-top:12px">
+   <button class="b" id="pAddItem">+ Мерка</button>
+   <button class="b" id="pAdd">+ Новое изделие</button>
+   <button class="b d" id="pDel">Удалить изделие</button>
+  </div>
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
   <div class="card glass">
-   <h2>Autodesk</h2>
-   <p class="note">Прямой экспорт в Autodesk пока в разработке, как и в исходном приложении. Данные можно передать через CSV.</p>
+   <h2>Припуски</h2>
+   <span class="lbl">Возрастные группы и припуск, см</span>
+   <div class="grp" id="aItems" style="margin-top:6px"></div>
+   <div class="btns" style="margin-top:10px"><button class="b" id="aAdd">+ Группа</button></div>
+   <label class="lbl" for="sleeveA" style="display:block;margin-top:14px">Поправка на длинный рукав, см</label>
+   <input class="in" id="sleeveA" inputmode="decimal" style="margin-top:6px;max-width:140px">
+  </div>
+  <div class="card glass" style="display:grid;gap:12px;align-content:start">
+   <h2 style="margin:0">Сохранение</h2>
+   <span class="dirty" id="sDirty" hidden>Настройки не сохранены</span>
+   <div class="btns"><button class="b p" id="sSave">Сохранить настройки</button><button class="b" id="sReset">Вернуть стандартные</button></div>
+   <h2 style="margin:8px 0 0">Аккаунт</h2>
+   <p class="note" id="acc"></p>
+   <div class="btns"><button class="b" id="out">Выйти</button></div>
   </div>
  </div>
 </section>
 </main>
 
 <nav class="tabs glass" id="tabs" aria-label="Разделы" hidden>
- <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Лекала</a>
- <a href="#create" data-v="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Создать</a>
- <a href="#export" data-v="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Экспорт</a>
+ <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>Учреждения</a>
+ <a href="#create" data-v="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Замер</a>
+ <a href="#settings" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Настройки</a>
 </nav>
 
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
@@ -211,233 +279,469 @@ th{font-size:12px;color:var(--mute)}td.r,th.r{text-align:right}
   <span class="tag" id="dTag"></span>
   <h2 id="dName" style="margin:8px 0 2px"></h2>
   <p class="note" id="dMeta" style="margin-bottom:10px"></p>
-  <div class="scroll"><table><thead><tr><th>Мерка</th><th class="r">Замер</th><th class="r">Лекало</th></tr></thead><tbody id="dRows"></tbody></table></div>
+  <table><thead><tr><th>Мерка</th><th class="r">Замер</th><th class="r">Лекало</th></tr></thead><tbody id="dRows"></tbody></table>
   <div class="btns" style="margin-top:16px">
    <button class="b p" id="dEdit">Изменить</button>
-   <button class="b" id="dDup">Копия</button>
+   <button class="b" id="dNew">Новый замер на основе</button>
+   <button class="b" id="dPrint">Печать / PDF</button>
+   <button class="b" id="dShare">Поделиться</button>
+   <button class="b" id="dUnshare" hidden>Закрыть ссылку</button>
    <button class="b" id="dCopy">Копировать</button>
-   <button class="b" id="dTxt">Скачать .txt</button>
    <button class="b d" id="dDel">Удалить</button>
   </div>
  </div>
 </div>
 
+<div class="dlg" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="eTitle">
+ <form class="card glass" id="ef" style="max-width:460px;display:grid;gap:8px" novalidate>
+  <div class="grab"></div>
+  <h2 id="eTitle" style="margin:0 0 4px"></h2>
+  <label class="lbl" for="eName" id="eNameL">Название</label>
+  <input class="in" id="eName" autocomplete="off" autocapitalize="sentences" required>
+  <label class="lbl" for="eNote">Заметка (необязательно)</label>
+  <input class="in" id="eNote" autocomplete="off" autocapitalize="sentences">
+  <div class="btns" style="margin-top:8px"><button class="b p" type="submit">Сохранить</button><button class="b" type="button" id="eCancel">Отмена</button></div>
+ </form>
+</div>
+
+<div class="vbar glass" id="vbar" hidden aria-live="polite"><b id="vHead">Слушаю…</b><span id="vTxt"></span><small id="vRes"></small></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"><span id="tTxt"></span><button id="tBtn" hidden></button></div>
+<div id="print"></div>
 
 <script src="firebase-config.js"></script>
 <script src="firebase.js"></script>
 <script>
 {
-/* ---------- Формулы из исходного приложения ---------- */
-// k — припуск по возрасту (Малыш 3, Девочка 4, Юниорка 5), a — поправка на длинный рукав (2)
-const F={
- 'Комбинезон':[
-  ['Обхват шеи',v=>(v-2)/4],['Обхват груди',(v,k)=>(v-k)/4],['Обхват талии',(v,k)=>(v-k)/4],['Обхват бедер',(v,k)=>(v-k)/4],
-  ['Обхват бедра в паху',(v,k)=>(v-k)/2],['Обхват колена',(v,k)=>(v-k)/2],['Обхват щиколотки',v=>v/2],['Обхват подъема стопы',v=>v/2],
-  ['Обхват руки под мышкой',v=>v-1],['Длина плеча',v=>v-1],['Ширина плеч (от косточки до косточки)',v=>(v-1)/2],['Ширина груди',v=>v-1],
-  ['Ширина спины',v=>v-1],['Высота от талии до подмышек',v=>v-1],['Длина от талии до пола',v=>v-3],['Длина от талии до колена',v=>v-2],
-  ['Длина рукава',(v,k,a)=>v-a],['Дуга',v=>(v-3)/2],['Высота сидения (от талии до твердой поверхности)',v=>v-1],
-  ['Полудуга (от талии спереди через низ до талии сзади)',v=>(v-2)/2],['Длина талии переда',v=>v-1],['Длина талии спинки',v=>v-1]],
- 'Купальник':[
-  ['Обхват шеи',v=>(v-2)/4],['Обхват груди',(v,k)=>(v-k)/4],['Обхват талии',(v,k)=>(v-k)/4],['Обхват бедер',(v,k)=>(v-k)/4],
-  ['Обхват руки под мышкой',v=>v-1],['Длина плеча',v=>v-1],['Ширина плеч (от косточки до косточки)',v=>v-1],['Ширина груди',v=>v-1],
-  ['Ширина спины',v=>v-1],['Высота от талии до подмышек',v=>v-1],['Длина трусов по боку',v=>v-1],['Длина рукава',(v,k,a)=>v-a],
-  ['Дуга',v=>(v-3)/2],['Полудуга (от талии спереди через низ до талии сзади)',v=>(v-2)/2],
-  ['Попа 1',v=>v],['Попа 2',v=>v],['Попа 3',v=>v],['Перед 1',v=>v],['Перед 2',v=>v],['Перед 3',v=>v]],
- 'Лосины':[
-  ['Обхват талии',(v,k)=>(v-k)/4],['Обхват бедер',(v,k)=>(v-k)/4],['Обхват бедра в паху',(v,k)=>(v-k)/2],['Обхват колена',(v,k)=>(v-k)/2],
-  ['Обхват щиколотки',v=>v/2],['Обхват подъема стопы',v=>v/2],['Длина от талии до пола',v=>v-3],['Длина от талии до колена',v=>v-2],
-  ['Высота сидения (от талии до твердой поверхности)',v=>v-1],['Полудуга (от талии спереди через низ до талии сзади)',v=>(v-2)/2]]
-};
-const TYPES=Object.keys(F),AGES=['Малыш','Девочка','Юниорка'],SLEEVES=['Короткий','Длинный'],K={'Малыш':3,'Девочка':4,'Юниорка':5};
-const hasSleeve=t=>t!=='Лосины';
-const grpOf=n=>/^Обхват/.test(n)?'Обхваты':/^Ширина/.test(n)?'Ширины':/^(Длина|Высота)/.test(n)?'Длины и высоты':/^(Попа|Перед)/.test(n)?'Попа и перед':'Дуги';
+/* ---------- Стандартные изделия и формулы ----------
+   Лекало = (замер − s) / d; s: число, 'k' — припуск по возрасту, 'a' — поправка на длинный рукав */
+const I=(n,s,d)=>({n,s,d});
+const DEF={sleeveA:2,ages:[{n:'Малыш',k:3},{n:'Девочка',k:4},{n:'Юниорка',k:5}],products:[
+ {n:'Комбинезон',sleeve:true,items:[I('Обхват шеи',2,4),I('Обхват груди','k',4),I('Обхват талии','k',4),I('Обхват бедер','k',4),
+  I('Обхват бедра в паху','k',2),I('Обхват колена','k',2),I('Обхват щиколотки',0,2),I('Обхват подъема стопы',0,2),
+  I('Обхват руки под мышкой',1,1),I('Длина плеча',1,1),I('Ширина плеч (от косточки до косточки)',1,2),I('Ширина груди',1,1),
+  I('Ширина спины',1,1),I('Высота от талии до подмышек',1,1),I('Длина от талии до пола',3,1),I('Длина от талии до колена',2,1),
+  I('Длина рукава','a',1),I('Дуга',3,2),I('Высота сидения (от талии до твердой поверхности)',1,1),
+  I('Полудуга (от талии спереди через низ до талии сзади)',2,2),I('Длина талии переда',1,1),I('Длина талии спинки',1,1)]},
+ {n:'Купальник',sleeve:true,items:[I('Обхват шеи',2,4),I('Обхват груди','k',4),I('Обхват талии','k',4),I('Обхват бедер','k',4),
+  I('Обхват руки под мышкой',1,1),I('Длина плеча',1,1),I('Ширина плеч (от косточки до косточки)',1,1),I('Ширина груди',1,1),
+  I('Ширина спины',1,1),I('Высота от талии до подмышек',1,1),I('Длина трусов по боку',1,1),I('Длина рукава','a',1),
+  I('Дуга',3,2),I('Полудуга (от талии спереди через низ до талии сзади)',2,2),
+  I('Попа 1',0,1),I('Попа 2',0,1),I('Попа 3',0,1),I('Перед 1',0,1),I('Перед 2',0,1),I('Перед 3',0,1)]},
+ {n:'Лосины',sleeve:false,items:[I('Обхват талии','k',4),I('Обхват бедер','k',4),I('Обхват бедра в паху','k',2),I('Обхват колена','k',2),
+  I('Обхват щиколотки',0,2),I('Обхват подъема стопы',0,2),I('Длина от талии до пола',3,1),I('Длина от талии до колена',2,1),
+  I('Высота сидения (от талии до твердой поверхности)',1,1),I('Полудуга (от талии спереди через низ до талии сзади)',2,2)]}]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=clone(DEF);
+const SLEEVES=['Короткий','Длинный'];
+const prodOf=t=>S.products.find(p=>p.n===t);
+const hasSleeve=t=>{const p=prodOf(t);return p?!!p.sleeve:t!=='Лосины'};
+const grpOf=n=>/^Обхват/i.test(n)?'Обхваты':/^Ширина/i.test(n)?'Ширины':/^(Длина|Высота)/i.test(n)?'Длины и высоты':/^(Попа|Перед)/i.test(n)?'Попа и перед':/дуга/i.test(n)?'Дуги':'Другие';
 const num=s=>{s=String(s??'').trim().replace(',','.');if(s==='')return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
 const fmt=n=>n==null||Number.isNaN(n)?'—':(Math.round(n*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calc(type,age,sleeve,inputs){const k=K[age]??3,a=hasSleeve(type)&&sleeve==='Длинный'?2:0;
- return F[type].map(([,f],i)=>{const v=num(inputs[i]);return v==null||Number.isNaN(v)?null:f(v,k,a)})}
+function calc(type,age,sleeve,inputs){const p=prodOf(type);if(!p)return [];
+ const k=(S.ages.find(a=>a.n===age)||S.ages[0]||{k:0}).k,a=p.sleeve&&sleeve==='Длинный'?+S.sleeveA||0:0;
+ return p.items.map((it,i)=>{const v=num(inputs[i]);if(v==null||Number.isNaN(v))return null;const s=it.s==='k'?k:it.s==='a'?a:+it.s||0;return (v-s)/(+it.d||1)})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const tcls=t=>'t'+Math.max(0,TYPES.indexOf(t));
-const desc=r=>`${r.type}, ${String(r.age).toLowerCase()}${hasSleeve(r.type)&&r.sleeve?', рукав '+String(r.sleeve).toLowerCase():''}`;
+const tcls=t=>'t'+Math.max(0,S.products.findIndex(p=>p.n===t))%3;
+const desc=r=>`${r.type}, ${String(r.age||'').toLowerCase()}${r.sleeve?', рукав '+String(r.sleeve).toLowerCase():''}`;
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const dt=ms=>ms?new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'';
+const ts=r=>r.updatedAt||r.createdAt||0;
+const ini=s=>String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const ruN=(n,a,b,c)=>{n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d===1?a:d>1&&d<5?b:c};
 
 /* ---------- Состояние ---------- */
-let st={type:'Комбинезон',age:'Малыш',sleeve:'Короткий',name:'',inputs:[],editId:null,dirty:false};
-try{const d=JSON.parse(localStorage.getItem('lecalo-draft')||'null');if(d&&F[d.type])st=Object.assign(st,d)}catch(e){}
-let sortMode='new';try{sortMode=localStorage.getItem('lecalo-sort')||'new'}catch(e){}
-const saveDraft=()=>{try{localStorage.setItem('lecalo-draft',JSON.stringify(st))}catch(e){}};
-// Анонимный идентификатор устройства вместо аккаунта
-let myId='';try{myId=localStorage.getItem('lecalo-device')||'';if(!myId){myId='d'+Math.random().toString(36).slice(2,12);localStorage.setItem('lecalo-device',myId)}}catch(e){}
-let COL='',recs=[],db=null,filter='Все',openId=null;
-let confirmType=null,confirmLoad=false,clearArm=false,delArm=false,tT;
+let ready=false,fb=null,uid=null,email='',U='',orgs=[],people=[],recs=[],authed=false,shareMode=false;
+let st={orgId:'',personId:'',type:'Комбинезон',age:'Малыш',sleeve:'Короткий',inputs:[],editId:null,dirty:false};
+try{const d=JSON.parse(localStorage.getItem('lecalo-draft2')||'null');if(d)st=Object.assign(st,d)}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem('lecalo-draft2',JSON.stringify(st))}catch(e){}};
+let openId=null,tT,arm={};
+const armed=(key,el,label,warn)=>{if(arm[key])return true;arm[key]=1;const old=el.textContent;el.textContent=warn||'Точно?';setTimeout(()=>{arm[key]=0;el.textContent=old},3500);return false};
+const orgById=id=>orgs.find(o=>o.id===id),perById=id=>people.find(p=>p.id===id);
+const recsOf=pid=>recs.filter(r=>r.personId===pid).sort((a,b)=>ts(b)-ts(a));
+const permErr=e=>/perm|denied|forbid|refus/i.test(String(e?.code||'')+String(e?.message||''));
 
 /* ---------- Уведомления ---------- */
 function toast(t,kind,btn,fn){const el=$('toast');$('tTxt').textContent=t;el.className='toast glass show'+(kind==='e'?' e':'');
  const b=$('tBtn');b.hidden=!btn;b.textContent=btn||'';b.onclick=()=>{el.classList.remove('show');fn&&fn()};
  clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),btn?6000:2800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Скопировано')}catch(e){toast('Не удалось скопировать в этом окне','e')}}
 
 /* ---------- Навигация ---------- */
-let authed=false;
-function route(){$('v-login').hidden=authed;$('tabs').hidden=!authed;if(!authed){for(const s of ['home','create','export'])$('v-'+s).hidden=true;return}
- const v=['home','create','export'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
- for(const s of ['home','create','export'])$('v-'+s).hidden=s!==v;
- for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.dataset.v===v);
- $('main').classList.toggle('cr',v==='create');scrollTo(0,0)}
-addEventListener('hashchange',route);route();
+const VIEWS=['login','share','list','create','settings'];
+function show(v){for(const s of VIEWS)$('v-'+s).hidden=s!==v}
+function route(){
+ if(shareMode){show('share');$('tabs').hidden=true;return}
+ $('tabs').hidden=!authed;if(!ready){show('none');return}if(!authed){show('login');return}
+ const [h,arg]=location.hash.slice(1).split('/');
+ const tab=h==='create'?'create':h==='settings'?'settings':'home';
+ for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',a.dataset.v===tab);
+ $('main').classList.toggle('cr',tab==='create');
+ if(tab==='create'){show('create');drawForm()}
+ else if(tab==='settings'){show('settings');drawSettings()}
+ else{show('list');drawList()}
+ if(route.last!==location.hash){scrollTo(0,0);route.last=location.hash}}
+addEventListener('hashchange',()=>{stopVoice();route()});
 
-/* ---------- Форма ---------- */
+/* ---------- Списки: учреждения → люди → замеры ---------- */
+let q='';
+function drawList(){
+ const el=$('v-list');if(el.hidden)return;
+ const [h,arg]=location.hash.slice(1).split('/');
+ if(h==='org'&&orgById(arg))return drawOrg(orgById(arg));
+ if(h==='person'&&perById(arg))return drawPerson(perById(arg));
+ if(h==='other')return drawOther();
+ const ql=q.trim().toLowerCase();
+ let html=`<div class="tools"><input type="search" class="in glass" id="q" placeholder="Поиск учреждения или человека" enterkeyhint="search" value="${esc(q)}"><button class="b p" id="addOrg">+ Учреждение</button></div>`;
+ if(ql){
+  const os=orgs.filter(o=>o.name.toLowerCase().includes(ql)),ps=people.filter(p=>p.name.toLowerCase().includes(ql));
+  html+=(os.length||ps.length)?`<div class="rows glass">${os.map(orgRow).join('')}${ps.map(p=>perRow(p,true)).join('')}</div>`:'<div class="empty"><p>Ничего не найдено</p></div>';
+ }else if(!orgs.length){
+  html+=`<div class="empty card glass"><b style="font-size:18px">Пока нет учреждений</b><p>Добавьте первое учреждение, затем людей в нём и их замеры.</p></div>`;
+ }else html+=`<div class="rows glass">${[...orgs].sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(orgRow).join('')}</div>`;
+ const other=recs.filter(r=>!perById(r.personId));
+ if(other.length&&!ql)html+=`<div class="rows glass" style="margin-top:12px"><a class="row" href="#other"><span class="av org" style="background:#888">?</span><span class="tx"><b>Без учреждения</b><small>${other.length} ${ruN(other.length,'замер','замера','замеров')} из прошлых версий</small></span><span class="chev">›</span></a></div>`;
+ el.innerHTML=html;
+ const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;drawList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
+ $('addOrg').onclick=()=>editEntity('org')}
+function orgRow(o){const n=people.filter(p=>p.orgId===o.id).length;
+ return `<a class="row" href="#org/${esc(o.id)}"><span class="av org">${esc(ini(o.name))}</span><span class="tx"><b>${esc(o.name)}</b><small>${n} ${ruN(n,'человек','человека','человек')}${o.note?' · '+esc(o.note):''}</small></span><span class="chev">›</span></a>`}
+function perRow(p,withOrg){const rs=recsOf(p.id),l=rs[0];
+ return `<a class="row" href="#person/${esc(p.id)}"><span class="av">${esc(ini(p.name))}</span><span class="tx"><b>${esc(p.name)}</b><small>${withOrg?esc(orgById(p.orgId)?.name||'')+' · ':''}${rs.length?`${rs.length} ${ruN(rs.length,'замер','замера','замеров')}, последний ${esc(dt(ts(l)))}`:'нет замеров'}${p.note?' · '+esc(p.note):''}</small></span><span class="chev">›</span></a>`}
+function recRow(r){const f=(r.inputs||[]).filter(x=>String(x).trim()).length;
+ return `<button class="row" data-rid="${esc(r.id)}"><span class="tag ${tcls(r.type)}">${esc(r.type)}</span><span class="tx"><b>${esc(dt(ts(r)))}</b><small>${esc(r.age||'')}${r.sleeve?', рукав '+esc(String(r.sleeve).toLowerCase()):''} · ${f} из ${(r.names||[]).length} мерок${r.shareId?' · есть ссылка':''}</small></span><span class="chev">›</span></button>`}
+function drawOrg(o){const ps=people.filter(p=>p.orgId===o.id).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ $('v-list').innerHTML=`<div class="crumbs"><a href="#home">Учреждения</a> ›</div>
+ <div class="head"><div><h2>${esc(o.name)}</h2>${o.note?`<p class="note">${esc(o.note)}</p>`:''}</div>
+ <div class="btns"><button class="b p" id="addPer">+ Человек</button><button class="b" id="edOrg">Изменить</button><button class="b d" id="delOrg">Удалить</button></div></div>
+ ${ps.length?`<div class="rows glass">${ps.map(p=>perRow(p)).join('')}</div>`:'<div class="empty card glass"><b>Пока никого нет</b><p>Добавьте человека, чтобы сохранять его замеры.</p></div>'}`;
+ $('addPer').onclick=()=>editEntity('person',null,o.id);$('edOrg').onclick=()=>editEntity('org',o);
+ $('delOrg').onclick=async e=>{const rs=recs.filter(r=>ps.some(p=>p.id===r.personId));
+  if(!armed('delOrg',e.target,'',ps.length?`Удалить вместе с ${ps.length} чел. и ${rs.length} замерами?`:'Точно удалить?'))return;
+  try{await fb.delMany([...rs.map(r=>U+'/records/'+r.id),...ps.map(p=>U+'/people/'+p.id),U+'/orgs/'+o.id]);
+   rs.filter(r=>r.shareId).forEach(r=>fb.doc('shares/'+r.shareId).delete().catch(()=>{}));location.hash='home';toast('Учреждение удалено')}catch(err){toast('Не удалось удалить','e')}}}
+function drawPerson(p){const o=orgById(p.orgId),rs=recsOf(p.id);
+ $('v-list').innerHTML=`<div class="crumbs"><a href="#home">Учреждения</a> › ${o?`<a href="#org/${esc(o.id)}">${esc(o.name)}</a> ›`:''}</div>
+ <div class="head"><div><h2>${esc(p.name)}</h2>${p.note?`<p class="note">${esc(p.note)}</p>`:''}</div>
+ <div class="btns"><button class="b p" id="newRec">+ Новый замер</button><button class="b" id="edPer">Изменить</button><button class="b d" id="delPer">Удалить</button></div></div>
+ ${rs.length?`<p class="note" style="margin:0 4px 8px">«Новый замер» подставит прошлые цифры: поменяйте только то, что изменилось.</p><div class="rows glass" id="rl">${rs.map(recRow).join('')}</div>`:'<div class="empty card glass"><b>Замеров пока нет</b><p>Нажмите «Новый замер».</p></div>'}`;
+ $('newRec').onclick=()=>startNew(p.id);$('edPer').onclick=()=>editEntity('person',p);
+ $('delPer').onclick=async e=>{if(!armed('delPer',e.target,'',rs.length?`Удалить вместе с ${rs.length} замерами?`:'Точно удалить?'))return;
+  try{await fb.delMany([...rs.map(r=>U+'/records/'+r.id),U+'/people/'+p.id]);rs.filter(r=>r.shareId).forEach(r=>fb.doc('shares/'+r.shareId).delete().catch(()=>{}));
+   location.hash=o?'org/'+o.id:'home';toast('Удалено')}catch(err){toast('Не удалось удалить','e')}};
+ const rl=$('rl');if(rl)rl.onclick=e=>{const b=e.target.closest('[data-rid]');if(b)openRec(b.dataset.rid)}}
+function drawOther(){const rs=recs.filter(r=>!perById(r.personId)).sort((a,b)=>ts(b)-ts(a));
+ $('v-list').innerHTML=`<div class="crumbs"><a href="#home">Учреждения</a> ›</div><div class="head"><div><h2>Без учреждения</h2><p class="note">Откройте замер и нажмите «Изменить», чтобы привязать его к человеку.</p></div></div>
+ ${rs.length?`<div class="rows glass" id="rl">${rs.map(r=>recRow(r).replace(/<b>(.*?)<\/b>/,`<b>${esc(r.name||'Без имени')} · $1</b>`)).join('')}</div>`:'<div class="empty"><p>Пусто</p></div>'}`;
+ const rl=$('rl');if(rl)rl.onclick=e=>{const b=e.target.closest('[data-rid]');if(b)openRec(b.dataset.rid)}}
+
+/* ---------- Добавление и изменение учреждений и людей ---------- */
+let edCtx=null;
+function editEntity(kind,obj,orgId){edCtx={kind,obj,orgId};
+ $('eTitle').textContent=(obj?'Изменить ':'Новое ')+(kind==='org'?'учреждение':'');if(kind==='person')$('eTitle').textContent=obj?'Изменить человека':'Новый человек';
+ $('eNameL').textContent=kind==='org'?'Название':'Имя и фамилия';
+ $('eName').value=obj?.name||'';$('eNote').value=obj?.note||'';$('ed').hidden=false;setTimeout(()=>$('eName').focus(),50)}
+const closeEd=()=>{$('ed').hidden=true;edCtx=null};
+$('eCancel').onclick=closeEd;$('ed').onclick=e=>{if(e.target===$('ed'))closeEd()};
+$('ef').onsubmit=async e=>{e.preventDefault();const c=edCtx;if(!c)return;const name=$('eName').value.trim(),note=$('eNote').value.trim();
+ if(!name){toast('Введите название','e');$('eName').focus();return}
+ const col=c.kind==='org'?'orgs':'people',id=c.obj?.id||nid(),now=Date.now();
+ const data=c.kind==='org'?{name,note,createdAt:c.obj?.createdAt||now,updatedAt:now}:{name,note,orgId:c.obj?.orgId||c.orgId,createdAt:c.obj?.createdAt||now,updatedAt:now};
+ try{await fb.doc(U+'/'+col+'/'+id).set(data);closeEd();
+  if(c.kind==='person'&&c.obj)recs.filter(r=>r.personId===id&&r.name!==name).forEach(r=>fb.doc(U+'/records/'+r.id).set({name},true));
+  if(c.kind==='org'&&!c.obj){if(c.fromForm){st.orgId=id;st.personId='';drawForm()}else location.hash='org/'+id}
+  if(c.kind==='person'&&!c.obj){if(c.fromForm){st.personId=id;st.orgId=data.orgId;applyPrev(true);drawForm()}else location.hash='person/'+id}
+  toast('Сохранено')}catch(err){toast('Не удалось сохранить','e')}};
+
+/* ---------- Форма замера ---------- */
 function seg(el,opts,cur,on){el.innerHTML=opts.map(o=>`<button type="button" aria-pressed="${o===cur}" data-o="${esc(o)}">${esc(o)}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('button');if(b)on(b.dataset.o)}}
 const touch=()=>{st.dirty=true;$('dirty').hidden=false;saveDraft()};
+// прошлый замер этого человека того же изделия (для подстановки и сравнения)
+function prevRec(){if(!st.personId)return null;return recsOf(st.personId).find(r=>r.id!==st.editId&&r.type===st.type&&(!st.editId||ts(r)<ts(recs.find(x=>x.id===st.editId)||{})))||null}
+function prevVal(prev,name){if(!prev)return null;const i=(prev.names||[]).indexOf(name);return i<0?null:num(prev.inputs?.[i])}
+function applyPrev(force){const all=recsOf(st.personId);const last=all.find(r=>r.type===st.type)||all[0];
+ if(!last){st.inputs=[];return}
+ if(force||!st.inputs.some(x=>String(x??'').trim())){if(prodOf(last.type))st.type=last.type;st.age=last.age||st.age;st.sleeve=last.sleeve||st.sleeve;
+  const p=prodOf(st.type);st.inputs=p.items.map(it=>{const i=(last.names||[]).indexOf(it.n);return i<0?'':String(last.inputs[i]??'')})}}
+function startNew(personId){const p=perById(personId);if(st.dirty&&!arm.load){arm.load=1;setTimeout(()=>arm.load=0,3500);toast('В форме несохранённый замер. Нажмите ещё раз, чтобы заменить');return}
+ arm.load=0;st={...st,orgId:p.orgId,personId,editId:null,inputs:[],dirty:false};applyPrev(true);saveDraft();location.hash='create';
+ if(recsOf(personId).length)toast('Подставлены прошлые цифры: поменяйте то, что изменилось')}
 function drawForm(){
- seg($('sType'),TYPES,st.type,o=>{if(o===st.type)return;
-  if(st.inputs.some(x=>String(x??'').trim())&&confirmType!==o){confirmType=o;toast('У другого изделия свои мерки. Нажмите ещё раз, чтобы сменить');setTimeout(()=>confirmType=null,3500);return}
-  confirmType=null;st.type=o;st.inputs=[];touch();drawForm()});
- seg($('sAge'),AGES,st.age,o=>{st.age=o;touch();drawForm()});
+ if(!prodOf(st.type))st.type=S.products[0]?.n||'';if(!S.ages.some(a=>a.n===st.age))st.age=S.ages[0]?.n||'';
+ const os=[...orgs].sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ if(st.orgId&&!orgById(st.orgId))st.orgId='';if(st.personId&&!perById(st.personId))st.personId='';
+ $('fOrg').innerHTML='<option value="">— выберите —</option>'+os.map(o=>`<option value="${esc(o.id)}"${o.id===st.orgId?' selected':''}>${esc(o.name)}</option>`).join('')+'<option value="+">+ Новое учреждение…</option>';
+ const ps=people.filter(p=>p.orgId===st.orgId).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ $('fPer').innerHTML=st.orgId?'<option value="">— выберите —</option>'+ps.map(p=>`<option value="${esc(p.id)}"${p.id===st.personId?' selected':''}>${esc(p.name)}</option>`).join('')+'<option value="+">+ Новый человек…</option>':'<option value="">сначала учреждение</option>';
+ $('fPer').disabled=!st.orgId;
+ seg($('sType'),S.products.map(p=>p.n),st.type,o=>{if(o===st.type)return;
+  if(st.inputs.some(x=>String(x??'').trim())&&!arm.type){arm.type=1;toast('У другого изделия свои мерки. Нажмите ещё раз, чтобы сменить');setTimeout(()=>arm.type=0,3500);return}
+  arm.type=0;st.type=o;st.inputs=[];if(st.personId&&!st.editId){const l=recsOf(st.personId).find(r=>r.type===o);if(l)applyPrev(true)}touch();drawForm()});
+ seg($('sAge'),S.ages.map(a=>a.n),st.age,o=>{st.age=o;touch();drawForm()});
  seg($('sSleeve'),SLEEVES,st.sleeve,o=>{st.sleeve=o;touch();drawForm()});
  $('sleeveBox').hidden=!hasSleeve(st.type);
- $('name').value=st.name;
- const list=F[st.type];let html='',g=null;
- list.forEach(([n],i)=>{const gg=grpOf(n);if(gg!==g){if(g)html+='</div>';html+=`<h3>${esc(gg)}</h3><div class="grp">`;g=gg}
-  html+=`<div class="m" id="row${i}"><label for="in${i}">${esc(n)}</label><input id="in${i}" type="text" inputmode="decimal" enterkeyhint="${i<list.length-1?'next':'done'}" autocomplete="off" autocorrect="off" spellcheck="false" data-i="${i}"><output id="out${i}" class="e">—</output></div>`});
- $('ms').innerHTML=html+'</div>';
+ const prev=prevRec();
+ $('prevNote').hidden=!prev;if(prev)$('prevNote').textContent=`Серым показан прошлый замер: ${dt(ts(prev))}`;
+ const list=prodOf(st.type)?.items||[];let html='',g=null;
+ list.forEach((it,i)=>{const gg=grpOf(it.n);if(gg!==g){if(g)html+='</div>';html+=`<h3>${esc(gg)}</h3><div class="grp">`;g=gg}
+  const pv=prevVal(prev,it.n);
+  html+=`<div class="m" id="row${i}"><label for="in${i}">${esc(it.n)}${pv!=null?`<span class="pv">было ${esc(String(pv).replace('.',','))}</span>`:''}</label><input id="in${i}" type="text" inputmode="decimal" enterkeyhint="${i<list.length-1?'next':'done'}" autocomplete="off" autocorrect="off" spellcheck="false" data-i="${i}"><output id="out${i}" class="e">—</output></div>`});
+ $('ms').innerHTML=html+(g?'</div>':'');
  list.forEach((_,i)=>{$('in'+i).value=st.inputs[i]??''});
  $('total').textContent=list.length;
- $('cTitle').textContent=st.editId?'Изменение лекала':'Новое лекало';
+ $('cTitle').textContent=st.editId?'Изменение замера':'Новый замер';
  $('save').textContent=st.editId?'Сохранить изменения':'Сохранить';
  $('saveNew').hidden=!st.editId;$('dirty').hidden=!st.dirty;
  recalc()}
-function recalc(){const r=calc(st.type,st.age,st.sleeve,st.inputs);let f=0,bad=0;
- r.forEach((v,i)=>{const raw=num(st.inputs[i]);const o=$('out'+i);o.textContent=fmt(v);o.classList.toggle('e',v==null);
-  $('row'+i).classList.toggle('bad',Number.isNaN(raw));if(raw!=null&&!Number.isNaN(raw))f++;if(Number.isNaN(raw))bad++});
- const t=F[st.type].length;$('filled').textContent=f;$('barI').style.width=(f/t*100)+'%';
- $('sumTxt').textContent=desc(st)+'.'+(bad?` Не число в полях: ${bad}.`:'')}
+$('fOrg').onchange=e=>{const v=e.target.value;if(v==='+'){e.target.value=st.orgId;editEntity('org');edCtx.fromForm=true;return}st.orgId=v;st.personId='';touch();drawForm()};
+$('fPer').onchange=e=>{const v=e.target.value;if(v==='+'){e.target.value=st.personId;editEntity('person',null,st.orgId);edCtx.fromForm=true;return}
+ st.personId=v;if(!st.editId)applyPrev(false);touch();drawForm();if(prevRec()&&!st.editId)toast('Подставлены прошлые цифры')};
+function recalc(){const r=calc(st.type,st.age,st.sleeve,st.inputs),w=checks();let f=0,wc=0;
+ r.forEach((v,i)=>{const raw=num(st.inputs[i]);const o=$('out'+i);if(!o)return;o.textContent=fmt(v);o.classList.toggle('e',v==null);
+  const row=$('row'+i);row.classList.toggle('bad',Number.isNaN(raw));row.classList.toggle('warn',!!w[i]);
+  let wt=row.querySelector('.wt');if(w[i]){wc++;if(!wt){wt=document.createElement('div');wt.className='wt';row.appendChild(wt)}wt.textContent='⚠ '+w[i]}else if(wt)wt.remove();
+  if(raw!=null&&!Number.isNaN(raw))f++});
+ const t=r.length||1;$('filled').textContent=f;$('barI').style.width=(f/t*100)+'%';
+ $('wcount').hidden=!wc;$('wcount').textContent=`Проверьте: ${wc}`;
+ const p=perById(st.personId);$('sumTxt').textContent=(p?p.name+'. ':'')+desc({...st,sleeve:hasSleeve(st.type)?st.sleeve:''})+'.'}
+
+/* ---------- Проверка замеров ---------- */
+const RANGES=[[/^обхват шеи/,15,60],[/^обхват (груди|талии|бедер)/,30,150],[/паху/,20,90],[/^обхват колена/,15,60],[/щиколотки|подъема/,10,45],[/^обхват руки/,10,50],
+ [/^ширина/,5,60],[/^длина плеча/,3,25],[/рукава/,10,90],[/до пола/,30,140],[/до колена/,15,75],[/^высота сидения/,10,50],[/^высота/,5,70],[/^длина/,3,140],[/дуга/,20,160],[/^(попа|перед)/,0,100]];
+function checks(){const p=prodOf(st.type);if(!p)return [];const names=p.items.map(it=>it.n.toLowerCase()),v=names.map((_,i)=>num(st.inputs[i])),w=[];
+ const ok=x=>x!=null&&!Number.isNaN(x);const idx=re=>names.findIndex(n=>re.test(n));
+ names.forEach((n,i)=>{if(!ok(v[i]))return;if(v[i]<=0){w[i]='Замер должен быть больше нуля';return}
+  const r=RANGES.find(([re])=>re.test(n));if(r&&(v[i]<r[1]||v[i]>r[2]))w[i]=`Необычно: обычно от ${r[1]} до ${r[2]} см`});
+ const rel=(a,b,msg)=>{const i=idx(a),j=idx(b);if(i>=0&&j>=0&&ok(v[i])&&ok(v[j])&&v[i]>=v[j]&&!w[i])w[i]=msg};
+ rel(/^обхват шеи/,/^обхват груди/,'Шея больше груди?');
+ rel(/^обхват щиколотки/,/^обхват колена/,'Щиколотка больше колена?');
+ rel(/^обхват колена/,/паху/,'Колено больше бедра в паху?');
+ rel(/до колена/,/до пола/,'До колена больше, чем до пола?');
+ rel(/^ширина груди/,/^обхват груди/,'Ширина груди больше обхвата?');
+ {const i=idx(/^обхват талии/),j=idx(/^обхват бедер/);if(i>=0&&j>=0&&ok(v[i])&&ok(v[j])&&v[i]>v[j]+8&&!w[i])w[i]='Талия намного больше бедер?'}
+ const prev=prevRec();
+ names.forEach((n,i)=>{if(!ok(v[i])||w[i])return;const pv=prevVal(prev,p.items[i].n);if(pv==null||pv<=0)return;
+  if(Math.abs(v[i]-pv)>Math.max(3,pv*.15))w[i]=`Сильно отличается от прошлого (${String(pv).replace('.',',')})`});
+ return w}
+
 $('ms').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;st.inputs[i]=e.target.value;recalc();touch()});
 $('ms').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const i=+e.target.dataset.i;e.preventDefault();const n=$('in'+(i+1));n?n.focus():e.target.blur()});
-$('ms').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT'&&innerWidth<=860)setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
-$('name').addEventListener('input',e=>{st.name=e.target.value;$('name').classList.remove('bad');touch()});
-$('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('in0')?.focus()}});
-$('clear').onclick=()=>{if(!clearArm&&(st.dirty||st.inputs.some(x=>String(x??'').trim()))){clearArm=true;$('clear').textContent='Точно очистить?';setTimeout(()=>{clearArm=false;$('clear').textContent='Очистить'},3000);return}
- clearArm=false;$('clear').textContent='Очистить';st={...st,inputs:[],name:'',editId:null,dirty:false};drawForm();saveDraft()};
-$('cpRes').onclick=()=>copy(recText({...recordFromForm(),name:st.name||'Без названия'}));
-drawForm();
+let lastFocus=-1;
+$('ms').addEventListener('focusin',e=>{if(e.target.tagName!=='INPUT')return;lastFocus=+e.target.dataset.i;if(innerWidth<=860)setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
+$('clear').onclick=e=>{if((st.dirty||st.inputs.some(x=>String(x??'').trim()))&&!armed('clear',e.target,'','Точно очистить?'))return;
+ st={...st,inputs:[],editId:null,dirty:false};drawForm();saveDraft()};
+$('cpRes').onclick=()=>copy(recText(recordFromForm()));
 
-/* ---------- Запись ---------- */
-function recordFromForm(){const nm=F[st.type].map(x=>x[0]);const inputs=nm.map((_,i)=>String(st.inputs[i]??'').trim());
- return {name:st.name.trim(),type:st.type,age:st.age,sleeve:hasSleeve(st.type)?st.sleeve:'',names:nm,inputs,results:calc(st.type,st.age,st.sleeve,inputs)}}
-const permErr=e=>/perm|denied|forbid|refus/i.test(String(e?.code||'')+String(e?.message||''));
-async function save(asNew){
+function recordFromForm(){const p=prodOf(st.type),nm=p.items.map(x=>x.n);const inputs=nm.map((_,i)=>String(st.inputs[i]??'').trim());
+ const per=perById(st.personId),o=orgById(st.orgId);
+ return {name:per?.name||'',org:o?.name||'',orgId:st.orgId||'',personId:st.personId||'',type:st.type,age:st.age,sleeve:p.sleeve?st.sleeve:'',names:nm,inputs,results:calc(st.type,st.age,st.sleeve,inputs)}}
+async function save(asNew,btn){
  const r=recordFromForm();
- if(!r.name){toast('Введите имя или название','e');$('name').classList.add('bad');$('name').focus();return}
+ if(!r.orgId){toast('Выберите учреждение','e');$('fOrg').focus();return}
+ if(!r.personId){toast('Выберите человека','e');$('fPer').focus();return}
  if(!r.inputs.some(x=>x!=='')){toast('Заполните хотя бы одну мерку','e');$('in0')?.focus();return}
  const bi=r.inputs.findIndex(x=>Number.isNaN(num(x)));if(bi>=0){toast('В поле «'+r.names[bi]+'» не число','e');$('in'+bi).focus();return}
- if(!db){toast('База недоступна, проверьте интернет','e');return}
- $('save').disabled=$('saveNew').disabled=true;const now=Date.now();
+ const wc=checks().filter(Boolean).length;
+ if(wc&&!arm.save){arm.save=1;setTimeout(()=>arm.save=0,4000);toast(`Есть подозрительные значения: ${wc}. Нажмите ещё раз, чтобы сохранить`,'e');return}
+ arm.save=0;$('save').disabled=$('saveNew').disabled=true;const now=Date.now();
  try{
-  if(st.editId&&!asNew){const old=recs.find(x=>x.id===st.editId)||{};
-   await db.doc(COL+'/'+st.editId).set({...r,author:old.author||myId,createdAt:old.createdAt||now,updatedAt:now,editor:myId})}
-  else{const id='p'+now.toString(36)+Math.random().toString(36).slice(2,7);
-   await db.doc(COL+'/'+id).set({...r,author:myId,createdAt:now,updatedAt:now});st.editId=id}
-  st.dirty=false;saveDraft();drawForm();toast('Сохранено, видно всем','','К списку',()=>{location.hash='home'})
- }catch(e){console.error(e);toast(permErr(e)?'База не разрешила запись: проверьте правила Firestore':'Не удалось сохранить: '+(e?.message||'нет сети'),'e')}
+  if(st.editId&&!asNew){const old=recs.find(x=>x.id===st.editId)||{};const data={...r,createdAt:old.createdAt||now,updatedAt:now,shareId:old.shareId||null};
+   await fb.doc(U+'/records/'+st.editId).set(data);if(old.shareId)await putShare(old.shareId,{id:st.editId,...data})}
+  else{const id=nid();await fb.doc(U+'/records/'+id).set({...r,createdAt:now,updatedAt:now,shareId:null});st.editId=id}
+  st.dirty=false;saveDraft();drawForm();toast('Сохранено','','К человеку',()=>{location.hash='person/'+r.personId})
+ }catch(e){console.error(e);toast(permErr(e)?'База не разрешила запись: обновите правила Firestore':'Не удалось сохранить: '+(e?.message||'нет сети'),'e')}
  finally{$('save').disabled=$('saveNew').disabled=false}}
 $('save').onclick=()=>save(false);$('saveNew').onclick=()=>save(true);
 
-/* ---------- Список ---------- */
-function setFilter(o){filter=o;seg($('fType'),['Все',...TYPES],filter,setFilter);drawList()}
-const SORTS={new:'Сначала новые',old:'Сначала старые',name:'По имени'};
-if(!SORTS[sortMode])sortMode='new';
-const drawSort=()=>{$('sort').textContent=SORTS[sortMode]+' ↕'};drawSort();
-$('sort').onclick=()=>{const k=Object.keys(SORTS);sortMode=k[(k.indexOf(sortMode)+1)%k.length];try{localStorage.setItem('lecalo-sort',sortMode)}catch(e){}drawSort();drawList()};
-$('q').addEventListener('input',()=>drawList());
-const dt=ms=>ms?new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'';
-const ts=r=>r.updatedAt||r.createdAt||0;
-function drawList(){
- const q=$('q').value.trim().toLowerCase();
- let rows=recs.filter(r=>(filter==='Все'||r.type===filter)&&(!q||(r.name+' '+r.type+' '+r.age).toLowerCase().includes(q)));
- rows.sort(sortMode==='name'?(a,b)=>String(a.name).localeCompare(String(b.name),'ru'):sortMode==='old'?(a,b)=>ts(a)-ts(b):(a,b)=>ts(b)-ts(a));
- $('cnt').textContent=recs.length?`${rows.length} из ${recs.length}`:'';
- if(!recs.length){$('list').innerHTML=`<div class="empty card glass" style="grid-column:1/-1"><b style="font-size:18px">${db?'Пока пусто':'Нет связи с базой'}</b><p>${db?'Создайте первое лекало: выберите изделие и введите мерки.':esc($('stTxt').textContent)}</p>${db?'<a class="b p" href="#create">+ Новое лекало</a>':''}</div>`;return}
- if(!rows.length){$('list').innerHTML='<div class="empty" style="grid-column:1/-1"><p>Ничего не найдено</p></div>';return}
- $('list').innerHTML=rows.map(r=>{const f=(r.inputs||[]).filter(x=>String(x).trim()).length,t=(r.names||[]).length;
-  return `<button class="rec" data-id="${esc(r.id)}"><span class="tag ${tcls(r.type)}">${esc(r.type)}</span><b>${esc(r.name||'Без названия')}</b><small>${esc(r.age)}${r.sleeve?', рукав '+esc(String(r.sleeve).toLowerCase()):''} · ${f} из ${t} мерок</small><small>${esc(dt(ts(r)))}</small></button>`}).join('')}
-$('list').onclick=e=>{const b=e.target.closest('.rec');if(b)openRec(b.dataset.id)};
-setFilter('Все');
+/* ---------- Голосовой ввод ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const NW={ноль:0,один:1,одна:1,одно:1,два:2,две:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10,одиннадцать:11,двенадцать:12,тринадцать:13,четырнадцать:14,пятнадцать:15,шестнадцать:16,семнадцать:17,восемнадцать:18,девятнадцать:19,двадцать:20,тридцать:30,сорок:40,пятьдесят:50,шестьдесят:60,семьдесят:70,восемьдесят:80,девяносто:90,сто:100,двести:200};
+const STOP=new Set('от до по в во на и через низ сзади спереди это ну так см сантиметров сантиметра сантиметр а теперь дальше еще потом далее у с'.split(' '));
+const GEN=new Set(['обхват','длина','ширина','высота']);
+function tokens(text){
+ const ws=text.toLowerCase().replace(/ё/g,'е').replace(/(\d)\s*[,.]\s*(\d)/g,'$1.$2').replace(/[^\p{L}\d.\s]/gu,' ').replace(/\.(?!\d)|(?<!\d)\./g,' ').split(/\s+/).filter(Boolean);
+ const out=[];
+ for(let i=0;i<ws.length;i++){const w=ws[i];
+  if(/^\d+(\.\d+)?$/.test(w)){out.push({n:+w});continue}
+  if(w in NW){let v=NW[w],last=v;while(i+1<ws.length&&ws[i+1] in NW&&last>=20&&last%10===0&&NW[ws[i+1]]<last&&NW[ws[i+1]]<(last>=100?100:10)){last=NW[ws[++i]];v+=last}out.push({n:v});continue}
+  out.push({w})}
+ // десятичные: «64 и 5», «64 запятая 5», «64 с половиной»
+ const t=[];for(let i=0;i<out.length;i++){const a=out[i];
+  if(a.n!=null&&out[i+1]&&['и','запятая','точка'].includes(out[i+1].w)&&out[i+2]?.n!=null&&out[i+2].n<10&&Number.isInteger(a.n)){t.push({n:+(a.n+'.'+out[i+2].n)});i+=2;continue}
+  if(a.n!=null&&out[i+1]?.w==='с'&&/^половин/.test(out[i+2]?.w||'')){t.push({n:a.n+.5});i+=2;continue}
+  if((a.w==='попа'||a.w==='перед')&&out[i+1]?.n>=1&&out[i+1]?.n<=3&&out[i+2]?.n!=null){t.push({w:a.w+out[i+1].n});i++;continue}
+  t.push(a)}
+ return t}
+const wordsOf=n=>n.toLowerCase().replace(/ё/g,'е').replace(/(\p{L}+)\s+(\d)/gu,'$1$2').replace(/[^\p{L}\d\s]/gu,' ').split(/\s+/).filter(Boolean);
+const same=(a,b)=>{if(/\d/.test(a)||/\d/.test(b))return a===b;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;const sh=Math.min(a.length,b.length),lo=Math.max(a.length,b.length);return i>=2&&i>=sh-2&&lo-i<=3?i/lo:0};
+function matchField(label,items,ctx=[]){const lw=label.filter(w=>!STOP.has(w));if(!lw.some(w=>/^пах/.test(w)))lw.forEach((w,i)=>{if(w==='бедра')lw[i]='бедер'});if(!lw.some(w=>!GEN.has(w)))return -1;let best=-1,bs=-1e9;
+ items.forEach((it,i)=>{const fw=wordsOf(it.n),core=wordsOf(it.n.replace(/\(.*?\)/g,''));let m=0,mg=0;
+  for(const w of lw){const q=Math.max(0,...fw.map(x=>same(x,w)));if(q){m+=q;if(!GEN.has(w))mg++}}
+  if(!mg)return;const extra=core.filter(x=>!STOP.has(x)&&!lw.some(w=>same(x,w))).length;const bonus=ctx.filter(w=>!lw.includes(w)&&!STOP.has(w)&&!GEN.has(w)&&core.some(x=>same(x,w))).length*.3;const sc=m*2-extra*.05-(lw.length-m)*.5+bonus;
+  if(sc>bs){bs=sc;best=i}});return best}
+function parseSpeech(text,items,start){const t=tokens(text),res=[];let label=[],pos=start,ctx=[];
+ for(const x of t){if(x.n==null){label.push(x.w);continue}
+  let i=label.length?matchField(label,items,ctx):-1;if(i<0)i=pos;if(i>=0&&i<items.length){res.push({i,v:x.n});pos=i+1}if(label.length)ctx=label;label=[]}
+ return res}
+let rec=null,listening=false,restarts=0;
+function stopVoice(){listening=false;$('mic').classList.remove('on');if(rec)try{rec.stop()}catch(e){}setTimeout(()=>{if(!listening)$('vbar').hidden=true},2500)}
+function applySpeech(text){const items=prodOf(st.type)?.items||[];
+ let start=lastFocus>=0?lastFocus:st.inputs.findIndex((x,i)=>!String(x??'').trim());if(start<0)start=items.findIndex((_,i)=>!String(st.inputs[i]??'').trim());if(start<0)start=0;
+ const res=parseSpeech(text,items,start);$('vTxt').textContent='«'+text.trim()+'»';
+ if(!res.length){$('vRes').textContent='Не нашёл мерку и число. Скажите, например: «талия 52»';return}
+ const backup=[...st.inputs];
+ for(const {i,v} of res){st.inputs[i]=String(Math.round(v*100)/100).replace('.',',');const el=$('in'+i);if(el){el.value=st.inputs[i];const row=$('row'+i);row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}}
+ lastFocus=res[res.length-1].i+1;recalc();touch();
+ $('vRes').textContent='Внесено: '+res.map(({i,v})=>`${items[i].n.replace(/\s*\(.*?\)/,'')} ${String(v).replace('.',',')}`).join('; ');
+ toast(`Внесено мерок: ${res.length}`,'','Отменить',()=>{st.inputs=backup;drawForm();touch()})}
+$('mic').onclick=()=>{
+ if(listening){stopVoice();return}
+ if(!SR){toast('В этом браузере нет голосового ввода. Используйте микрофон на клавиатуре iPhone','e');return}
+ rec=new SR();rec.lang='ru-RU';rec.continuous=true;rec.interimResults=true;restarts=0;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)applySpeech(r[0].transcript);else $('vTxt').textContent='«'+r[0].transcript+'»'}};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('Разрешите доступ к микрофону в настройках браузера','e');stopVoice()}};
+ rec.onend=()=>{if(listening&&restarts++<20){try{rec.start()}catch(e){stopVoice()}}else stopVoice()};
+ try{rec.start();listening=true;$('mic').classList.add('on');$('vbar').hidden=false;$('vHead').textContent='Слушаю… нажмите 🎤 ещё раз, чтобы остановить';$('vTxt').textContent='';$('vRes').textContent='Например: «обхват груди 64, талия 52»'}catch(e){toast('Не удалось включить микрофон','e')}};
 
-/* ---------- Карточка ---------- */
-function recText(r){let t=`${r.name}\n${desc(r)}\n\n`;(r.names||[]).forEach((n,i)=>{if(!String(r.inputs?.[i]??'').trim())return;t+=`${n}: замер ${r.inputs[i]} см, лекало ${fmt(r.results?.[i])} см\n`});return t}
+/* ---------- Карточка замера ---------- */
+function recText(r){let t=`${r.name||''}${r.org?' ('+r.org+')':''}\n${desc(r)}\n\n`;(r.names||[]).forEach((n,i)=>{if(!String(r.inputs?.[i]??'').trim())return;t+=`${n}: замер ${r.inputs[i]} см, лекало ${fmt(r.results?.[i])} см\n`});return t}
+const recTitle=r=>perById(r.personId)?.name||r.name||'Без имени';
+const recOrg=r=>orgById(r.orgId)?.name||r.org||'';
 function openRec(id){const r=recs.find(x=>x.id===id);if(!r)return;openId=id;
  $('dTag').textContent=r.type;$('dTag').className='tag '+tcls(r.type);
- $('dName').textContent=r.name||'Без названия';
- $('dMeta').textContent=`${String(r.age)}${r.sleeve?', рукав '+String(r.sleeve).toLowerCase():''} · ${dt(ts(r))}`;
+ $('dName').textContent=recTitle(r);
+ $('dMeta').textContent=[recOrg(r),desc(r),dt(ts(r))].filter(Boolean).join(' · ');
  $('dRows').innerHTML=(r.names||[]).map((n,i)=>`<tr><td>${esc(n)}</td><td class="r">${esc(r.inputs?.[i]||'—')}</td><td class="r"><b>${esc(fmt(r.results?.[i]))}</b></td></tr>`).join('');
- delArm=false;$('dDel').textContent='Удалить';$('dlg').hidden=false;document.body.style.overflow='hidden'}
+ $('dUnshare').hidden=!r.shareId;$('dShare').textContent=r.shareId?'Ссылка':'Поделиться';
+ $('dlg').hidden=false;document.body.style.overflow='hidden'}
 const closeDlg=()=>{$('dlg').hidden=true;document.body.style.overflow='';openId=null};
 $('dClose').onclick=closeDlg;$('dlg').onclick=e=>{if(e.target===$('dlg'))closeDlg()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)closeDlg()});
-function loadToForm(r,asCopy){if(st.dirty&&!confirmLoad){confirmLoad=true;toast('В форме несохранённые изменения. Нажмите ещё раз, чтобы заменить');setTimeout(()=>confirmLoad=false,3500);return false}
- confirmLoad=false;st={type:F[r.type]?r.type:'Комбинезон',age:AGES.includes(r.age)?r.age:'Малыш',sleeve:r.sleeve||'Короткий',name:asCopy?(r.name||'')+' (копия)':(r.name||''),inputs:[...(r.inputs||[])],editId:asCopy?null:r.id,dirty:!!asCopy};
- saveDraft();closeDlg();drawForm();location.hash='create';return true}
-$('dEdit').onclick=()=>{const r=recs.find(x=>x.id===openId);if(r)loadToForm(r,false)};
-$('dDup').onclick=()=>{const r=recs.find(x=>x.id===openId);if(r&&loadToForm(r,true))toast('Копия в форме: поправьте и сохраните')};
-async function copy(t){try{await navigator.clipboard.writeText(t);toast('Скопировано')}catch(e){toast('Не удалось скопировать в этом окне','e')}}
-$('dCopy').onclick=()=>{const r=recs.find(x=>x.id===openId);if(r)copy(recText(r))};
-function download(filename,data){try{
- const url=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'text/plain;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Файл сохранён')}catch(e){toast('Скачивание не удалось, используйте «Копировать»','e')}}
-$('dTxt').onclick=()=>{const r=recs.find(x=>x.id===openId);if(r)download((r.name||'lekalo').replace(/[\\/:*?"<>|]+/g,'_')+'.txt',recText(r))};
-$('dDel').onclick=async()=>{if(!delArm){delArm=true;$('dDel').textContent='Точно удалить?';return}
- const r=recs.find(x=>x.id===openId);if(!r||!db)return;const {id,...data}=r;
- try{await db.doc(COL+'/'+id).delete();if(st.editId===id){st.editId=null;saveDraft();drawForm()}closeDlg();
-  toast('Лекало удалено','','Отменить',async()=>{try{await db.doc(COL+'/'+id).set(data);toast('Восстановлено')}catch(e){toast('Не удалось восстановить','e')}})}
- catch(e){toast(permErr(e)?'Нет прав на удаление':'Не удалось удалить','e')}};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('dlg').hidden)closeDlg();if(!$('ed').hidden)closeEd()}});
+const cur=()=>recs.find(x=>x.id===openId);
+function loadToForm(r,asNew){if(st.dirty&&!arm.load){arm.load=1;setTimeout(()=>arm.load=0,3500);toast('В форме несохранённый замер. Нажмите ещё раз, чтобы заменить');return}
+ arm.load=0;const p=prodOf(r.type)||S.products[0];if(!prodOf(r.type))toast('Изделия «'+r.type+'» нет в настройках','e');
+ const per=perById(r.personId);
+ st={orgId:per?.orgId||'',personId:per?.id||'',type:p.n,age:r.age||S.ages[0]?.n,sleeve:r.sleeve||'Короткий',inputs:p.items.map(it=>{const i=(r.names||[]).indexOf(it.n);return i<0?'':String(r.inputs[i]??'')}),editId:asNew?null:r.id,dirty:!!asNew};
+ saveDraft();closeDlg();location.hash='create';route()}
+$('dEdit').onclick=()=>{const r=cur();if(r)loadToForm(r,false)};
+$('dNew').onclick=()=>{const r=cur();if(r){loadToForm(r,true);toast('Новый замер на основе прошлого: поменяйте нужные цифры')}};
+$('dCopy').onclick=()=>{const r=cur();if(r)copy(recText({...r,name:recTitle(r),org:recOrg(r)}))};
+$('dDel').onclick=async e=>{if(!armed('dDel',e.target,'','Точно удалить?'))return;const r=cur();if(!r)return;const {id,...data}=r;
+ try{await fb.doc(U+'/records/'+id).delete();if(r.shareId)fb.doc('shares/'+r.shareId).delete().catch(()=>{});if(st.editId===id){st.editId=null;saveDraft()}closeDlg();
+  toast('Замер удалён','','Отменить',async()=>{try{await fb.doc(U+'/records/'+id).set({...data,shareId:null});toast('Восстановлено')}catch(err){toast('Не удалось восстановить','e')}})}
+ catch(err){toast('Не удалось удалить','e')}};
 
-/* ---------- Экспорт ---------- */
-function csv(){const q=v=>{v=String(v??'');return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const L=[['Название','Изделие','Возраст','Рукав','Мерка','Замер, см','Лекало, см','Дата'].join(';')];
- for(const r of recs)(r.names||[]).forEach((n,i)=>L.push([r.name,r.type,r.age,r.sleeve,n,r.inputs?.[i]||'',r.results?.[i]==null?'':fmt(r.results[i]),dt(ts(r))].map(q).join(';')));
- return '﻿'+L.join('\n')}
-$('dlCsv').onclick=()=>recs.length?download('lekala.csv',csv()):toast('Пока нечего выгружать','e');
-$('cpCsv').onclick=()=>recs.length?copy(csv().slice(1)):toast('Пока нечего выгружать','e');
-const drawExport=()=>{$('eCount').textContent=`Записей в базе: ${recs.length}`};
-drawExport();
+/* ---------- Печать и PDF ---------- */
+function printRec(r){
+ $('print').innerHTML=`<h1>${esc(r.name)}</h1><p>${esc([r.org,desc(r)].filter(Boolean).join(' · '))}</p><p>Дата замера: ${esc(dt(r.date||ts(r)))}</p>
+ <table><thead><tr><th>Мерка</th><th class="r">Замер, см</th><th class="r">Лекало, см</th></tr></thead><tbody>${(r.names||[]).map((n,i)=>`<tr><td>${esc(n)}</td><td class="r">${esc(r.inputs?.[i]||'—')}</td><td class="r"><b>${esc(fmt(r.results?.[i]))}</b></td></tr>`).join('')}</tbody></table>
+ <p class="ft">Лекало · расчёт выкроек по меркам</p>`;
+ const t=document.title;document.title=`Лекало — ${r.name} — ${dt(r.date||ts(r))}`;setTimeout(()=>{window.print();document.title=t},50)}
+$('dPrint').onclick=()=>{const r=cur();if(r)printRec({...r,name:recTitle(r),org:recOrg(r)})};
 
-/* ---------- База и вход (Firebase) ---------- */
+/* ---------- Ссылка только для просмотра ---------- */
+const shareUrl=id=>location.origin+location.pathname+'?s='+encodeURIComponent(id);
+function putShare(sid,r){return fb.doc('shares/'+sid).set({owner:uid,name:recTitle(r),org:recOrg(r),type:r.type,age:r.age||'',sleeve:r.sleeve||'',names:r.names||[],inputs:r.inputs||[],results:r.results||[],date:ts(r),updatedAt:Date.now()})}
+$('dShare').onclick=async()=>{const r=cur();if(!r)return;let sid=r.shareId;
+ try{if(!sid){sid=nid()+nid();await putShare(sid,r);await fb.doc(U+'/records/'+r.id).set({shareId:sid},true);$('dUnshare').hidden=false;$('dShare').textContent='Ссылка'}
+  const url=shareUrl(sid);
+  if(navigator.share){try{await navigator.share({title:'Лекало: '+recTitle(r),url});return}catch(e){if(e?.name==='AbortError')return}}
+  copy(url);toast('Ссылка скопирована. По ней видно только этот замер')}
+ catch(e){console.error(e);toast(permErr(e)?'База не разрешила: обновите правила Firestore':'Не удалось создать ссылку','e')}};
+$('dUnshare').onclick=async e=>{if(!armed('unsh',e.target,'','Точно закрыть?'))return;const r=cur();if(!r?.shareId)return;
+ try{await fb.doc('shares/'+r.shareId).delete();await fb.doc(U+'/records/'+r.id).set({shareId:null},true);$('dUnshare').hidden=true;$('dShare').textContent='Поделиться';toast('Ссылка больше не работает')}catch(err){toast('Не удалось','e')}};
+async function showShare(sid){shareMode=true;route();const el=$('v-share');setSt('Просмотр по ссылке','ro');
+ el.innerHTML='<div class="card glass"><p class="note">Загружаю…</p></div>';
+ let r=null;try{r=await fb.doc('shares/'+sid).get()}catch(e){console.error(e)}
+ if(!r){el.innerHTML='<div class="empty card glass"><b style="font-size:18px">Ссылка не работает</b><p>Возможно, владелец закрыл доступ.</p></div>';return}
+ el.innerHTML=`<div class="card glass" style="max-width:720px;margin:0 auto"><span class="tag ${tcls(r.type)}">${esc(r.type)}</span><h2 style="margin:8px 0 2px">${esc(r.name)}</h2>
+ <p class="note" style="margin-bottom:10px">${esc([r.org,desc(r),dt(r.date)].filter(Boolean).join(' · '))}</p>
+ <table><thead><tr><th>Мерка</th><th class="r">Замер</th><th class="r">Лекало</th></tr></thead><tbody>${(r.names||[]).map((n,i)=>`<tr><td>${esc(n)}</td><td class="r">${esc(r.inputs?.[i]||'—')}</td><td class="r"><b>${esc(fmt(r.results?.[i]))}</b></td></tr>`).join('')}</tbody></table>
+ <div class="btns" style="margin-top:16px"><button class="b p" id="shPrint">Печать / PDF</button><a class="b" href="${esc(location.pathname)}">Открыть Лекало</a></div></div>`;
+ $('shPrint').onclick=()=>printRec(r)}
+
+/* ---------- Настройки изделий и формул ---------- */
+let E=null,eSel=0;
+const sDirty=()=>{$('sDirty').hidden=false};
+function drawSettings(){if(!E){E=clone(S);eSel=Math.max(0,E.products.findIndex(p=>p.n===st.type));$('sDirty').hidden=true}
+ if(eSel>=E.products.length)eSel=0;const p=E.products[eSel];
+ seg($('pSel'),E.products.map(x=>x.n),p?.n,o=>{eSel=E.products.findIndex(x=>x.n===o);drawSettings()});
+ $('pName').value=p?.n||'';$('pSleeve').checked=!!p?.sleeve;
+ $('pItems').innerHTML=(p?.items||[]).map((it,i)=>{const kind=it.s==='k'||it.s==='a'?it.s:'n';
+  return `<div class="set it" data-i="${i}"><input class="in n" data-f="n" value="${esc(it.n)}" aria-label="Название мерки">
+  <div class="fx"><span class="lbl" style="align-self:center">−</span><select class="in" data-f="kind" aria-label="Что вычитать"><option value="n"${kind==='n'?' selected':''}>число</option><option value="k"${kind==='k'?' selected':''}>возраст</option><option value="a"${kind==='a'?' selected':''}>рукав</option></select>${kind==='n'?`<input class="in" style="width:58px;flex:none" data-f="s" inputmode="decimal" value="${esc(it.s)}" aria-label="Вычет">`:''}</div>
+  <div class="dv" style="display:flex;align-items:center;gap:4px"><span class="lbl">÷</span><input class="in" data-f="d" inputmode="decimal" value="${esc(it.d)}" aria-label="Делитель"></div>
+  <span class="sh">${esc(fx(it))}</span><button class="ic" data-f="del" aria-label="Удалить мерку">×</button></div>`}).join('')||'<p class="note" style="padding:12px">Нет мерок</p>';
+ $('aItems').innerHTML=E.ages.map((a,i)=>`<div class="set" style="grid-template-columns:1fr 80px 36px" data-a="${i}"><input class="in" data-f="n" value="${esc(a.n)}" aria-label="Группа"><input class="in" data-f="k" inputmode="decimal" value="${esc(a.k)}" aria-label="Припуск"><button class="ic" data-f="del" aria-label="Удалить группу">×</button></div>`).join('');
+ $('sleeveA').value=E.sleeveA;
+ $('acc').textContent=email?'Вы вошли как '+email:'';}
+const fx=it=>{const s=it.s==='k'?'припуск':it.s==='a'?'рукав':String(it.s);return (s==='0'?'замер':`(замер − ${s})`)+(+it.d===1?'':` ÷ ${it.d}`)};
+$('pItems').addEventListener('input',e=>{const row=e.target.closest('[data-i]');if(!row)return;const it=E.products[eSel].items[+row.dataset.i],f=e.target.dataset.f;
+ if(f==='n')it.n=e.target.value;if(f==='s')it.s=num(e.target.value)??0;if(f==='d')it.d=num(e.target.value)||1;
+ if(f!=='kind')row.querySelector('.sh').textContent=fx(it);sDirty()});
+$('pItems').addEventListener('change',e=>{if(e.target.dataset.f!=='kind')return;const it=E.products[eSel].items[+e.target.closest('[data-i]').dataset.i];
+ it.s=e.target.value==='n'?0:e.target.value;sDirty();drawSettings()});
+$('pItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;E.products[eSel].items.splice(+e.target.closest('[data-i]').dataset.i,1);sDirty();drawSettings()});
+$('pName').oninput=e=>{E.products[eSel].n=e.target.value;sDirty()};
+$('pName').onchange=()=>drawSettings();
+$('pSleeve').onchange=e=>{E.products[eSel].sleeve=e.target.checked;sDirty()};
+$('pAddItem').onclick=()=>{E.products[eSel].items.push(I('Новая мерка',0,1));sDirty();drawSettings();const ins=$('pItems').querySelectorAll('input[data-f=n]');const l=ins[ins.length-1];l.focus();l.select()};
+$('pAdd').onclick=()=>{let n='Новое изделие',k=2;while(E.products.some(p=>p.n===n))n='Новое изделие '+k++;E.products.push({n,sleeve:false,items:[I('Обхват талии','k',4)]});eSel=E.products.length-1;sDirty();drawSettings();$('pName').focus();$('pName').select()};
+$('pDel').onclick=e=>{if(E.products.length<2){toast('Должно остаться хотя бы одно изделие','e');return}if(!armed('pDel',e.target,'','Точно удалить?'))return;E.products.splice(eSel,1);eSel=0;sDirty();drawSettings()};
+$('aItems').addEventListener('input',e=>{const row=e.target.closest('[data-a]');if(!row)return;const a=E.ages[+row.dataset.a];
+ if(e.target.dataset.f==='n')a.n=e.target.value;if(e.target.dataset.f==='k')a.k=num(e.target.value)??0;sDirty()});
+$('aItems').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;if(E.ages.length<2){toast('Нужна хотя бы одна группа','e');return}E.ages.splice(+e.target.closest('[data-a]').dataset.a,1);sDirty();drawSettings()});
+$('aAdd').onclick=()=>{E.ages.push({n:'Новая группа',k:0});sDirty();drawSettings()};
+$('sleeveA').oninput=e=>{E.sleeveA=num(e.target.value)??0;sDirty()};
+$('sReset').onclick=e=>{if(!armed('sReset',e.target,'','Точно вернуть?'))return;E=clone(DEF);sDirty();drawSettings();toast('Стандартные значения подставлены. Нажмите «Сохранить настройки»')};
+$('sSave').onclick=async()=>{
+ const names=E.products.map(p=>p.n.trim());if(names.some(n=>!n)||new Set(names).size!==names.length){toast('У изделий должны быть разные непустые названия','e');return}
+ for(const p of E.products){p.n=p.n.trim();p.items=p.items.filter(it=>it.n.trim());p.items.forEach(it=>{it.n=it.n.trim();if(!(+it.d))it.d=1})}
+ E.ages=E.ages.filter(a=>a.n.trim()).map(a=>({n:a.n.trim(),k:+a.k||0}));
+ try{await fb.doc(U+'/settings/main').set(clone(E));$('sDirty').hidden=true;toast('Настройки сохранены')}catch(err){console.error(err);toast(permErr(err)?'База не разрешила: обновите правила Firestore':'Не удалось сохранить','e')}};
+$('out').onclick=()=>fb.signOut();
+
+/* ---------- База и вход ---------- */
 const setSt=(t,c)=>{$('stTxt').textContent=t;$('dot').className='dot '+(c||'')};
-// Старые записи из прошлых экспериментов могут быть в другом виде: приводим к общему
-function norm(d){const r={...d};r.name=r.name??r.title??r.clientName??'';
- if(!Array.isArray(r.names)){const skip=new Set(['id','name','title','type','age','sleeve','createdAt','updatedAt','author','editor']);
-  const ks=Object.keys(d).filter(k=>!skip.has(k)&&(typeof d[k]==='string'||typeof d[k]==='number'));
-  r.names=ks;r.inputs=ks.map(k=>String(d[k]));r.results=ks.map(()=>null)}
- const t=x=>x&&typeof x.toMillis==='function'?x.toMillis():typeof x==='number'?x:typeof x==='string'?Date.parse(x)||0:0;
- r.createdAt=t(d.createdAt);r.updatedAt=t(d.updatedAt);r.type=r.type||'Запись';r.age=r.age||'';return r}
 const authErr=e=>{const c=String(e?.code||'');return /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Неверная почта или пароль':
  /email-already-in-use/.test(c)?'Такая почта уже зарегистрирована, войдите':/weak-password/.test(c)?'Пароль слишком короткий, нужно от 6 символов':
  /invalid-email/.test(c)?'Почта написана с ошибкой':/too-many-requests/.test(c)?'Слишком много попыток, подождите немного':
  /operation-not-allowed/.test(c)?'Вход по почте выключен в настройках Firebase':/network/.test(c)?'Нет сети':'Не получилось: '+(e?.message||c)};
-let signUp=false,unsub=null;
-const drawLogin=()=>{$('lTitle').textContent=signUp?'Новый аккаунт':'Вход';$('lGo').textContent=signUp?'Создать аккаунт':'Войти';
+// старые записи из прошлых экспериментов могут быть в другом виде
+function norm(d){const r={...d};r.name=r.name??r.title??'';
+ if(!Array.isArray(r.names)){const skip=new Set(['id','name','title','type','age','sleeve','createdAt','updatedAt','author','editor','orgId','personId','org','shareId']);
+  const ks=Object.keys(d).filter(k=>!skip.has(k)&&(typeof d[k]==='string'||typeof d[k]==='number'));r.names=ks;r.inputs=ks.map(k=>String(d[k]));r.results=ks.map(()=>null)}
+ const t=x=>x&&typeof x.toMillis==='function'?x.toMillis():typeof x==='number'?x:typeof x==='string'?Date.parse(x)||0:0;
+ r.createdAt=t(d.createdAt);r.updatedAt=t(d.updatedAt);r.type=r.type||'Запись';return r}
+let signUp=false,unsubs=[];
+$('lMode').onclick=()=>{signUp=!signUp;$('lTitle').textContent=signUp?'Новый аккаунт':'Вход';$('lGo').textContent=signUp?'Создать аккаунт':'Войти';
  $('lMode').textContent=signUp?'У меня уже есть аккаунт':'Создать аккаунт';$('pw').autocomplete=signUp?'new-password':'current-password'};
-$('lMode').onclick=()=>{signUp=!signUp;drawLogin()};
+const redraw=()=>{if(!$('v-list').hidden)drawList();if(!$('v-create').hidden&&!$('v-create').contains(document.activeElement))drawForm();if(openId&&!recs.find(x=>x.id===openId))closeDlg()};
 (()=>{
  const cfg=window.FIREBASE_CONFIG;
  if(!window.LecaloFB||!cfg||!cfg.projectId){setSt('База ещё не настроена','off');return}
- let fb;try{fb=window.LecaloFB.init(cfg)}catch(e){console.error(e);setSt('Ошибка настройки базы','off');return}
+ try{fb=window.LecaloFB.init(cfg)}catch(e){console.error(e);setSt('Ошибка настройки базы','off');return}
+ setTimeout(()=>{if(!ready&&!shareMode){ready=true;route()}},8000);
+ const sid=new URLSearchParams(location.search).get('s');if(sid){showShare(sid);return}
  $('lf').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(),pw=$('pw').value;
   if(!em||pw.length<6){toast(!em?'Введите почту':'Пароль от 6 символов','e');return}
   $('lGo').disabled=true;try{await (signUp?fb.signUp(em,pw):fb.signIn(em,pw));$('pw').value=''}catch(err){toast(authErr(err),'e')}finally{$('lGo').disabled=false}};
  $('lReset').onclick=async()=>{const em=$('em').value.trim();if(!em){toast('Сначала введите почту','e');$('em').focus();return}
   try{await fb.reset(em);toast('Письмо для смены пароля отправлено')}catch(err){toast(authErr(err),'e')}};
- $('out').onclick=()=>fb.signOut();
- fb.onUser(u=>{unsub&&unsub();unsub=null;recs=[];authed=!!u;$('out').hidden=!u;
-  if(!u){db=null;COL='';setSt('Не выполнен вход','ro');closeDlg();route();drawList();drawExport();return}
-  db=fb;COL='users/'+u.uid+'/records';myId=u.uid;setSt(u.email||'Вход выполнен','ro');route();
-  const t=setTimeout(()=>{if(!recs.length)setSt('База отвечает долго…','ro')},10000);
-  unsub=fb.watch(COL,list=>{clearTimeout(t);recs=list.map(norm);setSt(`${u.email} · ${recs.length}`,'on');
-   drawList();drawExport();if(openId&&!recs.find(x=>x.id===openId))closeDlg()},
-  err=>{clearTimeout(t);console.error(err);setSt(permErr(err)?'База закрыта: нужны правила доступа':'Ошибка связи с базой','off');drawList()})});
+ fb.onUser(u=>{ready=true;unsubs.forEach(f=>f());unsubs=[];orgs=[];people=[];recs=[];S=clone(DEF);E=null;authed=!!u;
+  if(!u){uid=null;U='';setSt('Не выполнен вход','ro');closeDlg();stopVoice();route();return}
+  uid=u.uid;email=u.email||'';U='users/'+uid;setSt(email,'ro');route();
+  const t=setTimeout(()=>setSt('База отвечает долго…','ro'),10000);let got=0;
+  const fail=err=>{clearTimeout(t);console.error(err);setSt(permErr(err)?'База закрыта: обновите правила':'Ошибка связи с базой','off')};
+  const done=()=>{if(++got>=3){clearTimeout(t);setSt(`${email} · ${people.length} чел.`,'on')}};
+  unsubs.push(fb.watch(U+'/orgs',l=>{orgs=l.map(o=>({...o,name:o.name||'Без названия'}));done();redraw()},fail));
+  unsubs.push(fb.watch(U+'/people',l=>{people=l.map(p=>({...p,name:p.name||'Без имени'}));done();redraw()},fail));
+  unsubs.push(fb.watch(U+'/records',l=>{recs=l.map(norm);done();redraw()},fail));
+  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...d};else S=clone(DEF);if($('v-settings').hidden)E=null;redraw()},()=>{}))});
 })();
+route();
 }
 </script>
 </body>

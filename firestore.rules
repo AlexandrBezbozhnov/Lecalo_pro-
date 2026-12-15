@@ -1,12 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Каждый пользователь видит и меняет только свои лекала
-    match /users/{uid}/records/{id} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.name is string && request.resource.data.name.size() <= 200
-        && request.resource.data.size() <= 20;
+    // Свои учреждения, люди, замеры и настройки видит и меняет только владелец
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Ссылки «только просмотр»: открыть по точной ссылке может любой, менять только владелец
+    match /shares/{id} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid && request.resource.data.owner == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
     }
   }
 }
