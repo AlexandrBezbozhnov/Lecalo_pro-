@@ -315,12 +315,29 @@ html,body{overscroll-behavior-y:none}
   <div class="btns" style="margin-top:16px">
    <button class="b p" id="dEdit">Изменить</button>
    <button class="b" id="dNew">Новый замер на основе</button>
+   <button class="b p" id="dDraw">Чертёж 1:1</button>
    <button class="b" id="dPrint">Печать / PDF</button>
    <button class="b" id="dShare">Поделиться</button>
    <button class="b" id="dUnshare" hidden>Закрыть ссылку</button>
    <button class="b" id="dCopy">Копировать</button>
    <button class="b d" id="dDel">Удалить</button>
   </div>
+ </div>
+</div>
+
+<div class="dlg" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdT">
+ <div class="card glass" style="max-width:440px">
+  <div class="grab"></div>
+  <button class="x" id="pdClose" aria-label="Закрыть">×</button>
+  <h2 id="pdT" style="margin:0 0 4px">Чертёж готов</h2>
+  <p class="note" id="pdInfo" style="margin:0 0 6px"></p>
+  <p class="note" id="pdNotes" style="margin:0 0 6px;color:#e0a040"></p>
+  <div class="btns" style="margin-top:12px">
+   <a class="b p" id="pdOpen" target="_blank" rel="noopener" style="text-decoration:none">Открыть PDF</a>
+   <button class="b" id="pdShare">Поделиться</button>
+   <a class="b" id="pdSave" style="color:inherit;text-decoration:none">Скачать</a>
+  </div>
+  <p class="note" style="margin-top:10px">Печатать в масштабе 100 %. Линейка 10 см на листе — для проверки.</p>
  </div>
 </div>
 
@@ -350,6 +367,7 @@ html,body{overscroll-behavior-y:none}
 
 <script src="firebase-config.js?v=3"></script>
 <script src="firebase.js?v=3"></script>
+<script src="pattern.js?v=1"></script>
 <script>
 {
 /* ---------- Стандартные изделия и формулы ----------
@@ -670,16 +688,37 @@ function openRec(id){const r=recs.find(x=>x.id===id);if(!r)return;openId=id;
  $('dMeta').textContent=[recOrg(r),desc(r),dt(ts(r))].filter(Boolean).join(' · ');
  $('dRows').innerHTML=(r.names||[]).map((n,i)=>`<tr><td>${esc(n)}</td><td class="r">${esc(r.inputs?.[i]||'—')}</td><td class="r"><b>${esc(fmt(r.results?.[i]))}</b></td></tr>`).join('');
  $('dUnshare').hidden=!r.shareId;$('dShare').textContent=r.shareId?'Ссылка':'Поделиться';
+ $('dDraw').hidden=!DRAWABLE.includes(r.type);
  $('dlg').hidden=false;document.body.style.overflow='hidden'}
 const closeDlg=()=>{$('dlg').hidden=true;document.body.style.overflow='';openId=null};
 $('dClose').onclick=closeDlg;$('dlg').onclick=e=>{if(e.target===$('dlg'))closeDlg()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('dlg').hidden)closeDlg();if(!$('ed').hidden)closeEd()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pd').hidden){$('pd').hidden=true;return}if(!$('dlg').hidden)closeDlg();if(!$('ed').hidden)closeEd()}});
 const cur=()=>recs.find(x=>x.id===openId);
 async function loadToForm(r,asNew){if(st.dirty&&!await ask('Заменить несохранённый замер?','В форме есть несохранённые цифры. Они пропадут.','Заменить'))return false;
 const p=prodOf(r.type)||S.products[0];if(!prodOf(r.type))toast('Изделия «'+r.type+'» нет в настройках','e');
  const per=perById(r.personId);
  st={orgId:per?.orgId||'',personId:per?.id||'',type:p.n,age:r.age||S.ages[0]?.n,sleeve:r.sleeve||'Короткий',inputs:p.items.map(it=>{const i=(r.names||[]).indexOf(it.n);return i<0?'':String(r.inputs[i]??'')}),editId:asNew?null:r.id,dirty:!!asNew};
  saveDraft();closeDlg();location.hash='create';route();return true}
+/* ---------- Чертёж 1:1 (PDF), строится заново из текущих мерок при каждом нажатии ---------- */
+const DRAWABLE=['Комбинезон'];let pdfUrl=null,pdfFile=null;
+function rowsOf(r){const p=prodOf(r.type);if(!p)throw new Error('Изделия «'+r.type+'» нет в настройках');
+ const inp=p.items.map(it=>{const i=(r.names||[]).indexOf(it.n);return i<0?'':String(r.inputs?.[i]??'')});
+ const res=calc(r.type,r.age,r.sleeve,inp);return p.items.map((it,i)=>({n:it.n,z:inp[i],l:res[i]}))}
+$('dDraw').onclick=async()=>{const r=cur();if(!r)return;const b=$('dDraw');if(b.disabled)return;b.disabled=true;const t0=b.textContent;b.textContent='Строю…';
+ try{const title=recTitle(r)+' — '+String(r.type).toLowerCase();
+  const out=await LecaloPattern.make({title,age:r.age,sleeve:r.sleeve,date:'замер '+dt(ts(r))+', чертёж '+new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),rows:rowsOf(r)});
+  if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+  const name=('Чертёж '+recTitle(r)+' '+r.type+' '+new Date().toISOString().slice(0,10)).replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
+  pdfFile=new File([out.blob],name,{type:'application/pdf'});pdfUrl=URL.createObjectURL(pdfFile);
+  $('pdOpen').href=pdfUrl;$('pdSave').href=pdfUrl;$('pdSave').download=name;
+  $('pdInfo').textContent=`${title}. Лист ${fmt(out.W)} × ${fmt(out.H)} см, масштаб 1:1.`;
+  $('pdNotes').textContent=out.notes.join('. ');$('pdNotes').hidden=!out.notes.length;
+  $('pdShare').hidden=!(navigator.canShare&&navigator.canShare({files:[pdfFile]}));
+  $('pd').hidden=false}
+ catch(err){console.error(err);toast(err?.message||'Не удалось построить чертёж','e')}
+ finally{b.disabled=false;b.textContent=t0}};
+$('pdShare').onclick=async()=>{if(!pdfFile)return;try{await navigator.share({files:[pdfFile],title:pdfFile.name})}catch(e){if(e?.name!=='AbortError')toast('Не удалось поделиться','e')}};
+$('pdClose').onclick=()=>{$('pd').hidden=true};$('pd').onclick=e=>{if(e.target===$('pd'))$('pd').hidden=true};
 $('dEdit').onclick=()=>{const r=cur();if(r)loadToForm(r,false)};
 $('dNew').onclick=async()=>{const r=cur();if(r&&await loadToForm(r,true)){toast('Новый замер на основе прошлого: поменяйте нужные цифры')}};
 $('dCopy').onclick=()=>{const r=cur();if(r)copy(recText({...r,name:recTitle(r),org:recOrg(r)}))};
@@ -832,7 +871,7 @@ route();
 }
 
 /* ---------- Автообновление (в т.ч. для иконки на экране «Домой») ---------- */
-const APP_VER='2026-12-16-1';
+const APP_VER='2026-12-16-2';
 let verAsk=false;
 async function checkVer(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
  const m=t.match(/APP_VER='([^']+)'/);if(!m||m[1]===APP_VER)return;
