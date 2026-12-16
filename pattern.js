@@ -1,7 +1,7 @@
-/* Лекало: чертёж комбинезона 1:1 в PDF.
+/* Лекало: чертёж комбинезона 1:1 в SVG.
    Построение повторяет макрос AutoCAD из приложения Лекало (2024): подпрограммы Kombinizon, Losini, Rucav.
    Все линии прямые. Числа — значения «лекало» (после формул), см.
-   API: LecaloPattern.make({title, age, sleeve, rows:[{n, z, l}]}) -> Promise<{blob, W, H, notes}> */
+   API: LecaloPattern.make({title, age, sleeve, rows:[{n, z, l}]}) -> Promise<{blob (SVG), W, H, notes}> */
 (function () {
   const N = ["Обхват шеи","Обхват груди","Обхват талии","Обхват бедер","Обхват бедра в паху","Обхват колена",
     "Обхват щиколотки","Обхват подъема стопы","Обхват руки под мышкой","Длина плеча",
@@ -76,7 +76,7 @@
   // Примитивы в см, y вниз: lines [x1,y1,x2,y2,color,width], texts {x,y,s,size,color,angle,align,bold}
   function layout(src) {
     const { pieces, c, z, notes } = geometry(src);
-    const GAP = 10, MAR = 7, HEAD = 7, FOOT = 5 + 1.1 * notes.length;
+    const GAP = 10, MAR = 7, HEAD = 7, FOOT = 8 + 1.1 * notes.length;
     const top = Math.max(...pieces.flatMap(([, L]) => L.flatMap(l => [l[1], l[3]])));
     const bot = Math.min(...pieces.flatMap(([, L]) => L.flatMap(l => [l[1], l[3]])));
     const Y = v => HEAD + (top - v);
@@ -135,51 +135,36 @@
     // шапка, линейка, допущения
     texts.push({ x: MAR, y: 2.2, s: src.title || "Комбинезон", size: 1.3, bold: true });
     texts.push({ x: MAR, y: 3.8, s: `${src.age || ""}${src.sleeve ? ", рукав " + String(src.sleeve).toLowerCase() : ""} · масштаб 1:1 · лист ${cm(W)} × ${cm(H)} см · ${src.date || ""}`, size: 0.8 });
-    const ry = H - FOOT + 1.5;
-    lines.push([MAR, ry, MAR + 10, ry, "#000000", 0.1]);
-    for (let i = 0; i <= 10; i++) lines.push([MAR + i, ry - (i % 5 ? 0.3 : 0.6), MAR + i, ry, "#000000", 0.05]);
-    texts.push({ x: MAR, y: ry + 1.1, s: "10 см — проверка масштаба (печать 100 %, без подгонки под страницу)", size: 0.7 });
-    notes.forEach((t, j) => texts.push({ x: MAR, y: ry + 2.3 + j * 1.1, s: "! " + t, size: 0.7, color: "#aa5500" }));
+    const ry = H - FOOT - 4.5;
+    lines.push([MAR, ry, MAR + 5, ry, "#000000", 0.06], [MAR + 5, ry, MAR + 5, ry + 5, "#000000", 0.06],
+      [MAR + 5, ry + 5, MAR, ry + 5, "#000000", 0.06], [MAR, ry + 5, MAR, ry, "#000000", 0.06]);
+    texts.push({ x: MAR + 2.5, y: ry + 2.7, s: "5 × 5 см", size: 0.7, align: "center" });
+    texts.push({ x: MAR + 6, y: ry + 4.9, s: "Квадрат для проверки масштаба: при печати должен быть ровно 5 × 5 см (100 %, без подгонки).", size: 0.7 });
+    const ny = ry + 5;
+    notes.forEach((t, j) => texts.push({ x: MAR, y: ny + 1.3 + j * 1.1, s: "! " + t, size: 0.7, color: "#aa5500" }));
     return { W, H, lines, texts, notes };
   }
 
-  let libs = null;
-  function loadScript(u) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = () => no(new Error("Не удалось загрузить " + u)); document.head.appendChild(s); }); }
-  async function loadLibs() {
-    if (libs) return libs;
-    libs = (async () => {
-      if (!window.jspdf) await loadScript("vendor/jspdf.umd.min.js?v=4.2.1");
-      const buf = await (await fetch("vendor/lecalo-sans.ttf?v=1")).arrayBuffer();
-      let bin = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
-      return btoa(bin);
-    })();
-    libs.catch(() => { libs = null; });
-    return libs;
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const f = v => (Math.round(v * 1000) / 1000).toString();
+  function svgOf(g, title) {
+    const o = [`<?xml version="1.0" encoding="UTF-8"?>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${f(g.W)}cm" height="${f(g.H)}cm" viewBox="0 0 ${f(g.W)} ${f(g.H)}">`,
+      `<title>${esc(title || "Чертёж")}</title>`, `<rect width="100%" height="100%" fill="#ffffff"/>`,
+      `<g stroke-linecap="round" fill="none">`];
+    for (const [x1, y1, x2, y2, col, w] of g.lines) o.push(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${col}" stroke-width="${w}"/>`);
+    o.push(`</g><g font-family="Helvetica, Arial, sans-serif">`);
+    for (const t of g.texts) {
+      const anc = t.align === "center" ? ' text-anchor="middle"' : t.align === "right" ? ' text-anchor="end"' : "";
+      const rot = t.angle ? ` transform="rotate(${(Math.round(t.angle * 10) / 10)} ${f(t.x)} ${f(t.y)})"` : "";
+      o.push(`<text x="${f(t.x)}" y="${f(t.y)}" font-size="${t.size}" fill="${t.color || "#000000"}"${t.bold ? ' font-weight="bold"' : ""}${anc}${rot}>${esc(t.s)}</text>`);
+    }
+    o.push(`</g></svg>`);
+    return o.join("\n");
   }
-  const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-  const PT = 72 / 2.54;
-
   async function make(src) {
     const g = layout(src);
-    const font = await loadLibs();
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ unit: "cm", format: [g.W, g.H], orientation: g.W > g.H ? "landscape" : "portrait", compress: true });
-    doc.addFileToVFS("lecalo-sans.ttf", font);
-    doc.addFont("lecalo-sans.ttf", "LecaloSans", "normal");
-    doc.setFont("LecaloSans", "normal");
-    doc.setProperties({ title: src.title || "Чертёж", creator: "Лекало" });
-    doc.setLineCap("round");
-    for (const [x1, y1, x2, y2, col, w] of g.lines) { doc.setDrawColor(...rgb(col)); doc.setLineWidth(w); doc.line(x1, y1, x2, y2); }
-    for (const t of g.texts) {
-      doc.setFontSize(t.size * PT); doc.setTextColor(...rgb(t.color || "#000000"));
-      const w = doc.getTextWidth(t.s), k = t.align === "center" ? w / 2 : t.align === "right" ? w : 0;
-      const r = (t.angle || 0) * Math.PI / 180;
-      const x = t.x - k * Math.cos(r), y = t.y - k * Math.sin(r);
-      const o = t.angle ? { angle: -t.angle } : {};
-      doc.text(t.s, x, y, o);
-      if (t.bold) doc.text(t.s, x + 0.012, y, o);
-    }
-    return { blob: doc.output("blob"), W: g.W, H: g.H, notes: g.notes };
+    return { blob: new Blob([svgOf(g, src.title)], { type: "image/svg+xml" }), W: g.W, H: g.H, notes: g.notes };
   }
   window.LecaloPattern = { make, layout };
 })();

@@ -349,11 +349,11 @@ html,body{overscroll-behavior-y:none}
   <p class="note" id="pdInfo" style="margin:0 0 6px"></p>
   <p class="note" id="pdNotes" style="margin:0 0 6px;color:#e0a040"></p>
   <div class="btns" style="margin-top:12px">
-   <a class="b p" id="pdOpen" target="_blank" rel="noopener" style="text-decoration:none">Открыть PDF</a>
+   <a class="b p" id="pdOpen" target="_blank" rel="noopener" style="text-decoration:none">Открыть чертёж</a>
    <button class="b" id="pdShare">Поделиться</button>
    <a class="b" id="pdSave" style="color:inherit;text-decoration:none">Скачать</a>
   </div>
-  <p class="note" style="margin-top:10px">Печатать в масштабе 100 %. Линейка 10 см на листе — для проверки.</p>
+  <p class="note" style="margin-top:10px">Файл SVG в натуральную величину. Печатать в масштабе 100 %: квадрат на листе должен быть ровно 5 × 5 см.</p>
  </div>
 </div>
 
@@ -383,7 +383,7 @@ html,body{overscroll-behavior-y:none}
 
 <script src="firebase-config.js?v=3"></script>
 <script src="firebase.js?v=3"></script>
-<script src="pattern.js?v=1"></script>
+<script src="pattern.js?v=2"></script>
 <script>
 {
 /* ---------- Стандартные изделия и формулы ----------
@@ -720,7 +720,7 @@ const p=prodOf(r.type)||S.products[0];if(!prodOf(r.type))toast('Изделия �
  const per=perById(r.personId);
  st={orgId:per?.orgId||'',personId:per?.id||'',type:p.n,age:r.age||S.ages[0]?.n,sleeve:r.sleeve||'Короткий',inputs:p.items.map(it=>{const i=(r.names||[]).indexOf(it.n);return i<0?'':String(r.inputs[i]??'')}),editId:asNew?null:r.id,dirty:!!asNew};
  saveDraft();closeDlg();location.hash='create';route();return true}
-/* ---------- Чертёж 1:1 (PDF), строится заново из текущих мерок при каждом нажатии ---------- */
+/* ---------- Чертёж 1:1 (SVG), строится заново из текущих мерок при каждом нажатии ---------- */
 const DRAWABLE=['Комбинезон'];let pdfUrl=null,pdfFile=null;
 function rowsOf(r){const p=prodOf(r.type);if(!p)throw new Error('Изделия «'+r.type+'» нет в настройках');
  const inp=p.items.map(it=>{const i=(r.names||[]).indexOf(it.n);return i<0?'':String(r.inputs?.[i]??'')});
@@ -729,8 +729,8 @@ $('dDraw').onclick=async()=>{const r=cur();if(!r)return;const b=$('dDraw');if(b.
  try{const title=recTitle(r)+' — '+String(r.type).toLowerCase();
   const out=await LecaloPattern.make({title,age:r.age,sleeve:r.sleeve,date:'замер '+dt(ts(r))+', чертёж '+new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),rows:rowsOf(r)});
   if(pdfUrl)URL.revokeObjectURL(pdfUrl);
-  const name=('Чертёж '+recTitle(r)+' '+r.type+' '+new Date().toISOString().slice(0,10)).replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
-  pdfFile=new File([out.blob],name,{type:'application/pdf'});pdfUrl=URL.createObjectURL(pdfFile);
+  const name=('Чертёж '+recTitle(r)+' '+r.type+' '+new Date().toISOString().slice(0,10)).replace(/[\\/:*?"<>|]+/g,' ').trim()+'.svg';
+  pdfFile=new File([out.blob],name,{type:'image/svg+xml'});pdfUrl=URL.createObjectURL(pdfFile);
   $('pdOpen').href=pdfUrl;$('pdSave').href=pdfUrl;$('pdSave').download=name;
   $('pdInfo').textContent=`${title}. Лист ${fmt(out.W)} × ${fmt(out.H)} см, масштаб 1:1.`;
   $('pdNotes').textContent=out.notes.join('. ');$('pdNotes').hidden=!out.notes.length;
@@ -892,7 +892,7 @@ route();
 }
 
 /* ---------- Автообновление (в т.ч. для иконки на экране «Домой») ---------- */
-const APP_VER='2026-12-16-4';
+const APP_VER='2026-12-16-5';
 let verAsk=false;
 async function checkVer(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
  const m=t.match(/APP_VER='([^']+)'/);if(!m||m[1]===APP_VER)return;
