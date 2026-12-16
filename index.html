@@ -639,7 +639,11 @@ $('save').disabled=$('saveNew').disabled=true;const now=Date.now();
   if(st.editId&&!asNew){const old=recs.find(x=>x.id===st.editId)||{};const data={...r,createdAt:old.createdAt||now,updatedAt:now,shareId:old.shareId||null};
    await fb.doc(U+'/records/'+st.editId).set(data);if(old.shareId)await putShare(old.shareId,{id:st.editId,...data})}
   else{const id=nid();await fb.doc(U+'/records/'+id).set({...r,createdAt:now,updatedAt:now,shareId:null});st.editId=id}
-  st.dirty=false;saveDraft();drawForm();toast('Сохранено','','К человеку',()=>{location.hash='person/'+r.personId})
+  // после сохранения: страница человека и карточка этого замера; форма очищается
+  const savedId=st.editId;
+  st={...st,editId:null,inputs:[],dirty:false};saveDraft();
+  location.hash='person/'+r.personId;toast('Сохранено');
+  const tryOpen=(n=0)=>{if(recs.some(x=>x.id===savedId))openRec(savedId);else if(n<20)setTimeout(()=>tryOpen(n+1),150)};setTimeout(tryOpen,60)
  }catch(e){console.error(e);toast(permErr(e)?'База не разрешила запись: обновите правила Firestore':'Не удалось сохранить: '+(e?.message||'нет сети'),'e')}
  finally{$('save').disabled=$('saveNew').disabled=false}}
 $('save').onclick=()=>save(false);$('saveNew').onclick=()=>save(true);
@@ -888,7 +892,7 @@ route();
 }
 
 /* ---------- Автообновление (в т.ч. для иконки на экране «Домой») ---------- */
-const APP_VER='2026-12-16-3';
+const APP_VER='2026-12-16-4';
 let verAsk=false;
 async function checkVer(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
  const m=t.match(/APP_VER='([^']+)'/);if(!m||m[1]===APP_VER)return;
