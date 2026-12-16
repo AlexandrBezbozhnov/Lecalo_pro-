@@ -355,21 +355,28 @@ html,body{overscroll-behavior-y:none}
 /* ---------- Стандартные изделия и формулы ----------
    Лекало = (замер − s) / d; s: число, 'k' — припуск по возрасту, 'a' — поправка на длинный рукав */
 const I=(n,s,d)=>({n,s,d});
-const DEF={sleeveA:2,ages:[{n:'Малыш',k:3},{n:'Девочка',k:4},{n:'Юниорка',k:5}],products:[
+const DEF={fv:2,sleeveA:2,ages:[{n:'Малыш',k:3},{n:'Девочка',k:4},{n:'Юниорка',k:5}],products:[
  {n:'Комбинезон',sleeve:true,items:[I('Обхват шеи',2,4),I('Обхват груди','k',4),I('Обхват талии','k',4),I('Обхват бедер','k',4),
   I('Обхват бедра в паху','k',2),I('Обхват колена','k',2),I('Обхват щиколотки',0,2),I('Обхват подъема стопы',0,2),
-  I('Обхват руки под мышкой',1,1),I('Длина плеча',1,1),I('Ширина плеч (от косточки до косточки)',1,2),I('Ширина груди',1,1),
-  I('Ширина спины',1,1),I('Высота от талии до подмышек',1,1),I('Длина от талии до пола',3,1),I('Длина от талии до колена',2,1),
+  I('Обхват руки под мышкой',0,2),I('Длина плеча',1,1),I('Ширина плеч (от косточки до косточки)',1,2),I('Ширина груди',1,2),
+  I('Ширина спины',1,2),I('Высота от талии до подмышек',1,1),I('Длина от талии до пола','p',1),I('Длина от талии до колена','p',1),
   I('Длина рукава','a',1),I('Дуга',3,2),I('Высота сидения (от талии до твердой поверхности)',1,1),
-  I('Полудуга (от талии спереди через низ до талии сзади)',2,2),I('Длина талии переда',1,1),I('Длина талии спинки',1,1)]},
+  I('Полудуга (от талии спереди через низ до талии сзади)',2,2),I('Длина талии переда',1,1),I('Длина талии спинки',1,1),
+  I('Обхват запястья',1,2)]},
  {n:'Купальник',sleeve:true,items:[I('Обхват шеи',2,4),I('Обхват груди','k',4),I('Обхват талии','k',4),I('Обхват бедер','k',4),
-  I('Обхват руки под мышкой',1,1),I('Длина плеча',1,1),I('Ширина плеч (от косточки до косточки)',1,1),I('Ширина груди',1,1),
-  I('Ширина спины',1,1),I('Высота от талии до подмышек',1,1),I('Длина трусов по боку',1,1),I('Длина рукава','a',1),
-  I('Дуга',3,2),I('Полудуга (от талии спереди через низ до талии сзади)',2,2),
-  I('Попа 1',0,1),I('Попа 2',0,1),I('Попа 3',0,1),I('Перед 1',0,1),I('Перед 2',0,1),I('Перед 3',0,1)]},
+  I('Обхват руки под мышкой',0,2),I('Длина плеча',1,1),I('Ширина плеч (от косточки до косточки)',1,2),I('Ширина груди',1,2),
+  I('Ширина спины',1,2),I('Высота от талии до подмышек',1,1),I('Длина трусов по боку',1,1),I('Длина рукава','a',1),
+  I('Дуга',3,2),I('Полудуга (от талии спереди через низ до талии сзади)',2,2),I('Длина талии переда',1,1),I('Длина талии спинки',1,1),
+  I('Обхват запястья',1,2),I('Попа 1',0,1),I('Попа 2',0,1),I('Попа 3',0,1),I('Перед 1',0,1),I('Перед 2',0,1),I('Перед 3',0,1)]},
  {n:'Лосины',sleeve:false,items:[I('Обхват талии','k',4),I('Обхват бедер','k',4),I('Обхват бедра в паху','k',2),I('Обхват колена','k',2),
-  I('Обхват щиколотки',0,2),I('Обхват подъема стопы',0,2),I('Длина от талии до пола',3,1),I('Длина от талии до колена',2,1),
-  I('Высота сидения (от талии до твердой поверхности)',1,1),I('Полудуга (от талии спереди через низ до талии сзади)',2,2)]}]};
+  I('Обхват щиколотки',0,2),I('Обхват подъема стопы',0,2),I('Длина от талии до пола','p',1),I('Длина от талии до колена','p',1),
+  I('Высота сидения (от талии до твердой поверхности)',1,1),I('Полудуга (от талии спереди через низ до талии сзади)',2,2)]},
+ {n:'Низ купальника',sleeve:false,items:[I('Обхват талии','k',4),I('Обхват бедер','k',4),I('Длина трусов по боку',1,1),
+  I('Высота сидения (от талии до твердой поверхности)',1,1),I('Полудуга (от талии спереди через низ до талии сзади)',2,2),
+  I('Попа 1',0,1),I('Попа 2',0,1),I('Попа 3',0,1),I('Перед 1',0,1),I('Перед 2',0,1),I('Перед 3',0,1)]}]};
+/* fv 2: формулы и мерки из новой версии приложения (2024). Старые сохранённые настройки: стандартные изделия заменяются новыми */
+function migrateS(d){if((+d.fv||1)>=2)return d;const out=clone(d);out.fv=2;
+ for(const p of DEF.products){const i=out.products.findIndex(x=>x.n===p.n);if(i<0)out.products.push(clone(p));else out.products[i]=clone(p)}return out}
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
 const SLEEVES=['Короткий','Длинный'];
@@ -380,7 +387,7 @@ const num=s=>{s=String(s??'').trim().replace(',','.');if(s==='')return null;cons
 const fmt=n=>n==null||Number.isNaN(n)?'—':(Math.round(n*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 function calc(type,age,sleeve,inputs){const p=prodOf(type);if(!p)return [];
  const k=(S.ages.find(a=>a.n===age)||S.ages[0]||{k:0}).k,a=p.sleeve&&sleeve==='Длинный'?+S.sleeveA||0:0;
- return p.items.map((it,i)=>{const v=num(inputs[i]);if(v==null||Number.isNaN(v))return null;const s=it.s==='k'?k:it.s==='a'?a:+it.s||0;return (v-s)/(+it.d||1)})}
+ return p.items.map((it,i)=>{const v=num(inputs[i]);if(v==null||Number.isNaN(v))return null;const s=it.s==='k'?k:it.s==='a'?a:it.s==='p'?v/10:+it.s||0;return (v-s)/(+it.d||1)})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const tcls=t=>'t'+Math.max(0,S.products.findIndex(p=>p.n===t))%3;
@@ -556,7 +563,7 @@ function recalc(){const r=calc(st.type,st.age,st.sleeve,st.inputs),w=checks();le
  const p=perById(st.personId);$('sumTxt').textContent=(p?p.name+'. ':'')+desc({...st,sleeve:hasSleeve(st.type)?st.sleeve:''})+'.'}
 
 /* ---------- Проверка замеров ---------- */
-const RANGES=[[/^обхват шеи/,15,60],[/^обхват (груди|талии|бедер)/,30,150],[/паху/,20,90],[/^обхват колена/,15,60],[/щиколотки|подъема/,10,45],[/^обхват руки/,10,50],
+const RANGES=[[/^обхват шеи/,15,60],[/^обхват (груди|талии|бедер)/,30,150],[/паху/,20,90],[/^обхват колена/,15,60],[/щиколотки|подъема/,10,45],[/^обхват руки/,10,50],[/^обхват запястья/,8,25],
  [/^ширина/,5,60],[/^длина плеча/,3,25],[/рукава/,10,90],[/до пола/,30,140],[/до колена/,15,75],[/^высота сидения/,10,50],[/^высота/,5,70],[/^длина/,3,140],[/дуга/,20,160],[/^(попа|перед)/,0,100]];
 function checks(){const p=prodOf(st.type);if(!p)return [];const names=p.items.map(it=>it.n.toLowerCase()),v=names.map((_,i)=>num(st.inputs[i])),w=[];
  const ok=x=>x!=null&&!Number.isNaN(x);const idx=re=>names.findIndex(n=>re.test(n));
@@ -730,12 +737,12 @@ function drawSettings(arg){if(!E)E=clone(S);$('sBar').hidden=!E.__d;
   $('sleeveA').value=E.sleeveA}}
 function drawProduct(){const p=E.products[eSel];if(!p)return;
  $('pName').value=p.n;$('pSleeve').checked=!!p.sleeve;
- $('pItems').innerHTML=p.items.map((it,i)=>{const kind=it.s==='k'||it.s==='a'?it.s:'n';
+ $('pItems').innerHTML=p.items.map((it,i)=>{const kind=it.s==='k'||it.s==='a'||it.s==='p'?it.s:'n';
   return `<div class="set it" data-i="${i}"><input class="in n" data-f="n" value="${esc(it.n)}" aria-label="Название мерки">
-  <div class="fx"><span class="lbl" style="align-self:center">−</span><select class="in" data-f="kind" aria-label="Что вычитать"><option value="n"${kind==='n'?' selected':''}>число</option><option value="k"${kind==='k'?' selected':''}>возраст</option><option value="a"${kind==='a'?' selected':''}>рукав</option></select>${kind==='n'?`<input class="in" style="width:52px;flex:none" data-f="s" inputmode="decimal" value="${esc(it.s)}" aria-label="Вычет">`:''}</div>
+  <div class="fx"><span class="lbl" style="align-self:center">−</span><select class="in" data-f="kind" aria-label="Что вычитать"><option value="n"${kind==='n'?' selected':''}>число</option><option value="k"${kind==='k'?' selected':''}>возраст</option><option value="a"${kind==='a'?' selected':''}>рукав</option><option value="p"${kind==='p'?' selected':''}>10 %</option></select>${kind==='n'?`<input class="in" style="width:52px;flex:none" data-f="s" inputmode="decimal" value="${esc(it.s)}" aria-label="Вычет">`:''}</div>
   <div class="dv" style="display:flex;align-items:center;gap:4px"><span class="lbl">÷</span><input class="in" data-f="d" inputmode="decimal" value="${esc(it.d)}" aria-label="Делитель"></div>
   <span class="sh">${esc(fx(it))}</span><button class="ic" data-f="del" aria-label="Удалить мерку">×</button></div>`}).join('')||'<p class="note" style="padding:12px">Нет мерок</p>'}
-const fx=it=>{const s=it.s==='k'?'припуск':it.s==='a'?'рукав':String(it.s);return (s==='0'?'замер':`(замер − ${s})`)+(+it.d===1?'':` ÷ ${it.d}`)};
+const fx=it=>{const s=it.s==='k'?'припуск':it.s==='a'?'рукав':it.s==='p'?'10 %':String(it.s);return (s==='0'?'замер':`(замер − ${s})`)+(+it.d===1?'':` ÷ ${it.d}`)};
 $('pItems').addEventListener('input',e=>{const row=e.target.closest('[data-i]');if(!row)return;const it=E.products[eSel].items[+row.dataset.i],f=e.target.dataset.f;
  if(f==='n')it.n=e.target.value;if(f==='s')it.s=num(e.target.value)??0;if(f==='d')it.d=num(e.target.value)||1;
  if(f!=='kind')row.querySelector('.sh').textContent=fx(it);sDirty()});
@@ -795,7 +802,7 @@ const redraw=()=>{if(!$('v-list').hidden)drawList();if(!$('v-create').hidden&&!$
   unsubs.push(fb.watch(U+'/orgs',l=>{orgs=l.map(o=>({...o,name:o.name||'Без названия'}));done();redraw()},fail));
   unsubs.push(fb.watch(U+'/people',l=>{people=l.map(p=>({...p,name:p.name||'Без имени'}));done();redraw()},fail));
   unsubs.push(fb.watch(U+'/records',l=>{recs=l.map(norm);done();redraw()},fail));
-  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...d};else S=clone(DEF);if(!E||!E.__d){E=null;try{const dr=JSON.parse(localStorage.getItem('lecalo-sdraft')||'null');if(dr&&dr.uid===uid&&dr.E){E=dr.E;E.__d=1;restored.push('правки в настройках')}}catch(e){}if(!$('v-settings').hidden)drawSettings()}redraw()},()=>{}))});
+  unsubs.push(fb.watchDoc(U+'/settings/main',d=>{if(d&&Array.isArray(d.products)&&d.products.length)S={...clone(DEF),...migrateS(d)};else S=clone(DEF);if(!E||!E.__d){E=null;try{const dr=JSON.parse(localStorage.getItem('lecalo-sdraft')||'null');if(dr&&dr.uid===uid&&dr.E){E=dr.E;E.__d=1;restored.push('правки в настройках')}}catch(e){}if(!$('v-settings').hidden)drawSettings()}redraw()},()=>{}))});
 })();
 route();
 
@@ -825,7 +832,7 @@ route();
 }
 
 /* ---------- Автообновление (в т.ч. для иконки на экране «Домой») ---------- */
-const APP_VER='2026-12-15-7';
+const APP_VER='2026-12-16-1';
 let verAsk=false;
 async function checkVer(){try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
  const m=t.match(/APP_VER='([^']+)'/);if(!m||m[1]===APP_VER)return;
